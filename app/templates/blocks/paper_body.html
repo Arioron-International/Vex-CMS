@@ -1,0 +1,15 @@
+{% import "blocks/_m.html" as m with context %}
+<div class="paper" data-reading>
+  <aside class="paper-rail sticky-head">
+    <div>{{ b.el('span', 'authors', 'eyebrow') }}{% if paper.authors_line %}{{ b.rec('p', paper, 'authors_line') }}{% else %}{{ b.el('p', 'authors_default') }}{% endif %}</div>
+    <div>{{ b.el('span', 'published', 'eyebrow') }}<p>{{ day(paper.published_at) }}</p></div>
+    {% if paper.artifact_url %}<div>{{ b.el('span', 'artifacts', 'eyebrow') }}<p><a class="link" href="{{ safe_url(paper.artifact_url) }}" target="_blank" rel="noopener">{{ b.el('span', 'artifact_text') }} <span class="arw" aria-hidden="true">↗</span></a></p></div>{% endif %}
+  </aside>
+  <div class="paper-main">
+    {{ b.rec('p', paper, 'abstract', 'paper-lede') }}
+    {{ m.bench(b, paper, b.el('span', 'results', 'eyebrow')) }}
+    {% if paper.finding_list() %}<div>{{ b.el('span', 'findings', 'eyebrow') }}<ol{{ b.zone(paper, 'key_findings', 'findings') }}>{% for item in paper.finding_list() %}<li>{{ item }}</li>{% endfor %}</ol></div>{% endif %}
+    <hr class="rule">
+    {{ b.rec_markdown(paper, 'body') }}
+  </div>
+</div>

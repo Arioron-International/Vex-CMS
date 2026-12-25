@@ -1,0 +1,11 @@
+{% import "blocks/_m.html" as m with context %}
+<div{{ b.manage('products') }}>
+{% for item in data.products %}
+<a class="entry entry--row reveal" data-reveal-delay="{{ loop.index0 * 50 }}" href="{{ url_for('public.product_detail', slug=item.slug) }}"{{ b.manage('products', item.id) }}>
+  <div class="entry-num">{% if item.logo_url %}{{ b.rec_media(item, 'logo_url', 'entity-logo', auto=false) }}{% else %}<span class="meta">{{ '%02d'|format(loop.index) }}</span>{% endif %}</div>
+  <div><h2 class="entry-title">{{ b.rec('span', item, 'name') }}{{ m.flagship() if item.is_flagship }}</h2>{{ b.rec('p', item, 'tagline', 'meta') }}</div>
+  {{ b.rec('p', item, 'summary', 'muted entry-text', trunc=140) }}
+  <div class="entry-end">{{ label('status.' ~ item.status, cls='chip') }}</div>
+</a>
+{% else %}{{ b.el('p', 'empty', 'empty') }}{% endfor %}
+</div>

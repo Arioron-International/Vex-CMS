@@ -1,0 +1,4 @@
+{% import "blocks/_fl.html" as f with context %}
+{% set across = b('flow') == 'across' %}
+{{ f.photo(b) }}{% if b.url('url') %}<a class="fl-cover" href="{{ b.url('url') }}" aria-label="{{ b('url_label') or b.url('url') }}"></a>{% endif %}
+<div class="{% if across %}fl-across fl-v--{{ b('place') }} fl-h--{{ b('spread') }}{% else %}fl-stack fl-h--{{ b('place') }}{% endif %}{% if b('photo') %} has-photo{% endif %}" style="--gap:{{ b('gap')|float }}px">{% for k in b.kids() %}{{ k.show() }}{% endfor %}{{ f.empty(b) }}</div>

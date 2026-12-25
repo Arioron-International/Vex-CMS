@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+{% block title %}Redirects{% endblock %}
+{% block crumbs %}<span>Operations</span><span class="sep">/</span><strong>Redirects</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Redirects</h1><p>Repair a moved URL without a deployment.</p></div></div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add a redirect</h2></div>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="grid-2">
+      <div class="field"><label for="r-src">From path <span class="req">*</span></label>
+        <input id="r-src" type="text" name="source_path" placeholder="/old-page" required></div>
+      <div class="field"><label for="r-dst">To path <span class="req">*</span></label>
+        <input id="r-dst" type="text" name="target_path" placeholder="/new-page" required></div>
+      <div class="field"><label for="r-code">Type</label>
+        <select id="r-code" name="status_code">
+          <option value="301">301 — permanent</option>
+          <option value="302">302 — temporary</option>
+        </select></div>
+      <div class="field"><label for="r-note">Note</label><input id="r-note" type="text" name="note"></div>
+    </div>
+    <button class="btn btn-primary" type="submit">Save redirect</button>
+  </form>
+</div>
+
+{% if suggestions %}
+<div class="panel">
+  <div class="panel-head"><h2>Suggested from 404s</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Path</th><th class="num">Hits</th></tr></thead>
+    <tbody>{% for entry in suggestions %}
+      <tr><td>{{ entry.path }}</td><td class="num">{{ entry.hit_count }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+
+<div class="panel">
+  <div class="panel-head"><h2>Active redirects</h2></div>
+  {% if items %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>From</th><th>To</th><th>Type</th><th class="num">Hits</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.source_path }}</td><td>{{ item.target_path }}</td>
+        <td class="t-sub">{{ item.status_code }}</td><td class="num">{{ item.hit_count }}</td>
+        <td style="text-align:right;">
+          <form method="post" action="{{ url_for('admin.redirect_delete', redirect_id=item.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="empty"><h3>No redirects yet</h3><p>When you rename or remove a page, add a redirect here so old links keep working.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

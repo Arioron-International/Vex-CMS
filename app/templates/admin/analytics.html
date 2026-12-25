@@ -1,0 +1,156 @@
+{% extends "admin/base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block crumbs %}<span>Insight</span><span class="sep">/</span><strong>Analytics</strong>{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Analytics</h1>
+    <p>First-party, self-hosted. No third-party trackers, IP addresses hashed on write.</p>
+  </div>
+  <div class="chips">
+    {% for option in [7, 30, 90] %}
+    <a class="chip {{ 'is-active' if days == option }}" href="{{ url_for('admin.analytics', days=option) }}">
+      {{ option }} days
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="tiles">
+  <div class="tile">
+    <div class="n">{{ current_views }}</div>
+    <div class="l">Pageviews</div>
+    {% if delta is not none %}
+    <div class="d {{ 'up' if delta >= 0 else 'down' }}">
+      {{ '+' if delta >= 0 }}{{ delta }}% vs previous {{ days }} days
+    </div>
+    {% endif %}
+  </div>
+  <div class="tile"><div class="n">{{ visitors }}</div><div class="l">Visitors</div></div>
+  <div class="tile"><div class="n">{{ new_visitors }}</div><div class="l">New</div></div>
+  <div class="tile"><div class="n">{{ returning_visitors }}</div><div class="l">Returning</div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Traffic over time</h2></div>
+  <canvas id="trend" height="86"></canvas>
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px,1fr)); gap:20px;">
+  <div class="panel">
+    <div class="panel-head"><h2>Most read</h2></div>
+    <div class="table-wrap"><table><tbody>
+      {% for path, views in top_pages %}
+      <tr><td>{{ path }}</td><td class="num">{{ views }}</td></tr>
+      {% else %}<tr><td class="t-sub">No data yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Geography</h2></div>
+    <div class="table-wrap"><table><tbody>
+      {% for country, count in countries %}
+      <tr><td>{{ country }}</td><td class="num">{{ count }}</td></tr>
+      {% else %}
+      <tr><td class="t-sub">
+        No geography yet. Add a GeoLite2-City.mmdb to <code>instance/</code> to resolve
+        countries locally.
+      </td></tr>
+      {% endfor %}
+    </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Devices</h2></div>
+    <canvas id="devices" height="170"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Browsers</h2></div>
+    <div class="table-wrap"><table><tbody>
+      {% for browser, count in browsers %}
+      <tr><td>{{ browser }}</td><td class="num">{{ count }}</td></tr>
+      {% else %}<tr><td class="t-sub">No data yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Referrers</h2></div>
+    <div class="table-wrap"><table><tbody>
+      {% for referrer, count in referrers %}
+      <tr><td style="word-break:break-all;">{{ referrer }}</td><td class="num">{{ count }}</td></tr>
+      {% else %}<tr><td class="t-sub">Mostly direct traffic.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Search terms</h2></div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Term</th><th class="num">Searches</th><th class="num">Results</th></tr></thead>
+      <tbody>
+        {% for term, count, results in searches %}
+        <tr><td>{{ term }}</td><td class="num">{{ count }}</td>
+            <td class="num {{ 'warn-dot' if results == 0 }}">{{ results }}</td></tr>
+        {% else %}<tr><td colspan="3" class="t-sub">No searches yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% if zero_results %}
+    <p class="help" style="margin-top:12px;">
+      Terms returning nothing are worth acting on — they are readers telling you what
+      is missing.
+    </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function () {
+  if (!window.Chart) return;
+  var css = getComputedStyle(document.documentElement);
+  var ink = css.getPropertyValue("--text").trim();
+  var muted = css.getPropertyValue("--text-faint").trim();
+  var line = css.getPropertyValue("--line").trim();
+
+  Chart.defaults.font.family = "Instrument Sans, sans-serif";
+  Chart.defaults.color = muted;
+
+  new Chart(document.getElementById("trend"), {
+    type: "line",
+    data: {
+      labels: {{ daily|map(attribute=0)|list|tojson }},
+      datasets: [{
+        data: {{ daily|map(attribute=1)|list|tojson }},
+        borderColor: ink, backgroundColor: "rgba(128,128,128,0.10)",
+        fill: true, tension: 0.32, pointRadius: 0, borderWidth: 1.5
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: line }, border: { display: false } },
+        x: { grid: { display: false }, border: { display: false } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById("devices"), {
+    type: "doughnut",
+    data: {
+      labels: {{ devices|map(attribute=0)|list|tojson }},
+      datasets: [{
+        data: {{ devices|map(attribute=1)|list|tojson }},
+        backgroundColor: [ink, "#8d9490", "#c4c8c2", "#e2e4df"],
+        borderWidth: 0
+      }]
+    },
+    options: { cutout: "62%", plugins: { legend: { position: "bottom" } } }
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% set asked = form_questions(b.block) %}{% set uid = next_form() %}
+<form method="post" action="{{ url_for('public.form_send', cms='preview' if cms_mode() else none) }}" class="form form--{{ b('look') or 'line' }}" data-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="page" value="{{ g.cms_page.key if g.cms_page else '' }}"><input type="hidden" name="form" value="{{ b.block.id }}"><input type="hidden" name="back" value="{{ request.path }}">
+  {% if g.cms_item and g.cms_item.title %}<input type="hidden" name="about" value="{{ g.cms_item.title }}">{% endif %}
+  <div class="trap" aria-hidden="true"><label for="{{ uid }}-website">Website</label><input id="{{ uid }}-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+  {% for q in asked %}
+  {% set i = b.each('questions')[q.index] %}{% set id = uid ~ '-' ~ loop.index %}{% set choices = q.kind in ('radio', 'checkboxes') %}
+  {% set need = ('data-required' if q.after else 'required') if q.required and q.kind != 'checkboxes' else '' %}
+  {% set about = 'aria-describedby="%s-help %s-error"'|format(id, id)|safe if i('help') else 'aria-describedby="%s-error"'|format(id)|safe %}
+  <{{ 'fieldset' if choices else 'div' }} class="field{% if i.on('half') %} field--half{% endif %}{% if q.kind == 'checkbox' %} field--check{% endif %}{% if q.kind == 'note' %} field--note{% endif %}" data-question="{{ q.name }}"{% if q.after and cms_mode() != 'edit' %} data-after="{{ q.after }}" data-answer="{{ q.answer }}"{% endif %}{{ b.item_mark('questions', q.index) }}{% if q.kind == 'checkboxes' and q.required %} data-one{% endif %}>
+    {% if q.kind == 'note' %}{{ i.el('p', 'label', key='labels') }}
+    {% else %}
+    {% if choices %}<legend>{% else %}<label for="{{ id }}">{% endif %}{{ i.el('span', 'label', key='labels') }}{% if q.required %}<span class="req" aria-hidden="true">*</span>{% endif %}{% if choices %}</legend>{% else %}</label>{% endif %}
+    {% if q.kind == 'textarea' %}<textarea id="{{ id }}" name="{{ q.name }}" maxlength="5000" placeholder="{{ i('placeholder') or '' }}" {{ need }} {{ about }}></textarea>
+    {% elif q.kind == 'select' %}<select id="{{ id }}" name="{{ q.name }}" {{ need }} {{ about }}><option value="">{{ i('placeholder') or words('form.select') }}</option>{% for o in q.options %}<option>{{ o }}</option>{% endfor %}</select>
+    {% elif choices %}<div class="choices">{% for o in q.options %}<label class="choice"><input type="{{ 'radio' if q.kind == 'radio' else 'checkbox' }}" name="{{ q.name }}" value="{{ o }}" {{ need }} {{ about }}><span>{{ o }}</span></label>{% endfor %}</div>
+    {% elif q.kind == 'checkbox' %}<input id="{{ id }}" type="checkbox" name="{{ q.name }}" value="Yes" {{ need }} {{ about }}>
+    {% else %}<input id="{{ id }}" type="{{ 'text' if q.kind == 'name' else q.kind }}" name="{{ q.name }}" maxlength="500" placeholder="{{ i('placeholder') or '' }}" {{ need }} {{ about }}
+      {%- if q.kind in ('name', 'email', 'tel') %} autocomplete="{{ q.kind }}"{% endif %}{% if q.kind == 'number' %} step="any"{% if q.low is not none %} min="{{ q.low }}"{% endif %}{% if q.high is not none %} max="{{ q.high }}"{% endif %}{% endif %}>{% endif %}
+    {% if i('help') %}<p class="field-help" id="{{ id }}-help">{{ i('help') }}</p>{% endif %}
+    <p class="field-error" id="{{ id }}-error" hidden></p>
+    {% endif %}
+  </{{ 'fieldset' if choices else 'div' }}>
+  {% endfor %}
+  <div class="form-end"><button type="submit" class="btn btn--solid" data-wait="{{ words('form.wait') }}">{{ b.el('span', 'button') }}</button><p class="field-error" data-form-error data-default="{{ words('form.failed') }}" role="alert" hidden></p>{{ b.el('p', 'note', 'form-note') }}</div>
+</form>

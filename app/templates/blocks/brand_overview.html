@@ -1,0 +1,7 @@
+<div class="overview">
+  <div class="sticky-head">{{ b.el('span', 'eyebrow', 'eyebrow') }}</div>
+  {{ b.rec_paras(brand, 'overview', 'prose prose--large') }}
+  {% if brand.capability_list() %}
+  <div>{{ b.el('span', 'practice', 'eyebrow') }}<ul{{ b.zone(brand, 'capabilities', 'plain-list') }}>{% for cap in brand.capability_list() %}<li>{{ cap }}</li>{% endfor %}</ul></div>
+  {% endif %}
+</div>

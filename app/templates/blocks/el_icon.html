@@ -1,0 +1,1 @@
+{% if b.url('href') %}<a href="{{ b.url('href') }}" aria-label="{{ b('label') or b('href') }}">{{ b.icon('icon') }}</a>{% else %}{{ b.icon('icon') }}{% endif %}

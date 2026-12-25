@@ -1,0 +1,411 @@
+{
+  "name": "Restaurant or café",
+  "order": 30,
+  "description": "Menu, opening hours, story and bookings.",
+  "modules": [
+    "news"
+  ],
+  "site": {
+    "tagline": "Seasonal food, simply cooked",
+    "office_hours": "Tuesday to Friday|12:00 to 22:00\nSaturday|10:00 to 23:00\nSunday|10:00 to 16:00\nMonday|Closed",
+    "contact_address": "1 Example Street, Your City"
+  },
+  "theme": {
+    "font_display": "Fraunces",
+    "font_body": "Figtree",
+    "font_label": "Figtree",
+    "light_bg": "#F8FAF6",
+    "light_sunken": "#E6EBDF",
+    "light_text": "#17201A",
+    "light_accent": "#24573A",
+    "light_accent_text": "#FFFFFF",
+    "light_inverse": "#0F1812",
+    "dark_bg": "#090E0B",
+    "dark_sunken": "#101812",
+    "dark_raised": "#19231C",
+    "dark_text": "#EBF2EC",
+    "dark_accent": "#8FD3A6",
+    "dark_accent_text": "#07120B",
+    "weight_display": 500,
+    "weight_heading": 500,
+    "label_case": "none",
+    "size_meta": 0.88,
+    "section": 128,
+    "shell": 1280
+  },
+  "globals": {
+    "header": {
+      "menu": [
+        {
+          "link": {
+            "label": "Menu",
+            "url": "/menu",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "Our story",
+            "url": "/about",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "News",
+            "url": "/news",
+            "new": false
+          }
+        }
+      ],
+      "cta": {
+        "label": "Book a table",
+        "url": "/contact",
+        "new": false
+      }
+    },
+    "footer": {
+      "statement": "Open Tuesday to Sunday. Walk-ins are always welcome.",
+      "columns": [
+        {
+          "heading": "Visit",
+          "links": [
+            {
+              "link": {
+                "label": "Menu",
+                "url": "/menu",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Book a table",
+                "url": "/contact",
+                "new": false
+              }
+            }
+          ]
+        },
+        {
+          "heading": "More",
+          "links": [
+            {
+              "link": {
+                "label": "Our story",
+                "url": "/about",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "News",
+                "url": "/news",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Privacy",
+                "url": "/privacy",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Terms",
+                "url": "/terms",
+                "new": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pages": {
+    "home": {
+      "blocks": [
+        {
+          "type": "hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "layout": "split",
+            "art": "media",
+            "image": "art:contour:5",
+            "eyebrow": "",
+            "heading": "Dinner, the way it should be.",
+            "intro": "Seasonal food from people we know, cooked over fire and served without fuss.",
+            "primary": {
+              "label": "Book a table",
+              "url": "/contact",
+              "new": false
+            },
+            "secondary": {
+              "label": "See the menu",
+              "url": "/menu",
+              "new": false
+            },
+            "scroll": ""
+          }
+        },
+        {
+          "type": "feature_grid",
+          "section": {
+            "bg": "sunken"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "What to expect.",
+            "items": [
+              {
+                "title": "Short menu",
+                "body": "A dozen dishes, changed when the season does."
+              },
+              {
+                "title": "Good bread",
+                "body": "Baked here every morning. It usually runs out."
+              },
+              {
+                "title": "Room for everyone",
+                "body": "High chairs, quiet corners and a table for twelve."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text_split",
+          "section": {},
+          "props": {
+            "eyebrow": "",
+            "heading": "Opening hours.",
+            "large": false,
+            "body": "Come early for the counter, or late for a slower evening.",
+            "link": {
+              "label": "Book a table",
+              "url": "/contact",
+              "new": false
+            },
+            "details": [
+              {
+                "title": "Tuesday to Friday",
+                "body": "12:00 to 22:00"
+              },
+              {
+                "title": "Saturday",
+                "body": "10:00 to 23:00"
+              },
+              {
+                "title": "Sunday",
+                "body": "10:00 to 16:00"
+              }
+            ]
+          }
+        },
+        {
+          "type": "statement",
+          "section": {
+            "bg": "inverse",
+            "pad_top": "l",
+            "pad_bottom": "l"
+          },
+          "props": {
+            "text": "The best meal is the one you stay too long at.",
+            "source": ""
+          }
+        },
+        {
+          "type": "cta",
+          "section": {
+            "bg": "none"
+          },
+          "props": {
+            "text": "See you tonight?",
+            "primary": {
+              "label": "Book a table",
+              "url": "/contact",
+              "new": false
+            },
+            "size": "title"
+          }
+        }
+      ]
+    },
+    "company": {
+      "meta": {
+        "title": "Our story"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Our story"
+          }
+        },
+        {
+          "type": "text_split",
+          "section": {
+            "pad_top": "m"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "It started with one oven.",
+            "image": "art:strata:4",
+            "body": "Say how the place began, who cooks and where the food comes from.\n\nPeople like to know who they are eating with."
+          }
+        }
+      ]
+    },
+    "contact": {
+      "meta": {
+        "title": "Book a table"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Book a table",
+            "note": "Send the form and we will confirm by email."
+          }
+        },
+        {
+          "type": "contact_form",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "button": "Ask for a table",
+            "hours_label": "Opening hours",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Name",
+                "type": "text",
+                "required": true,
+                "half": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": true,
+                "half": true
+              },
+              {
+                "name": "date",
+                "label": "Day and time",
+                "type": "text",
+                "required": true,
+                "half": true,
+                "placeholder": "Friday at 19:30"
+              },
+              {
+                "name": "guests",
+                "label": "How many people",
+                "type": "select",
+                "half": true,
+                "options": "1\n2\n3\n4\n5\n6\nMore than 6",
+                "placeholder": "Choose"
+              },
+              {
+                "name": "message",
+                "label": "Anything we should know?",
+                "type": "textarea"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "extra_pages": [
+    {
+      "title": "Menu",
+      "slug": "menu",
+      "summary": "What we are cooking now.",
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Menu",
+            "note": "It changes with the season. Tell us about allergies and we will look after you."
+          }
+        },
+        {
+          "type": "rich_text",
+          "section": {},
+          "props": {
+            "align": "center",
+            "heading": "To start",
+            "content": "| Dish | Price |\n| :--- | ---: |\n| **Bread and butter**, baked this morning | 5 |\n| **Charred leeks**, hazelnut, soft egg | 9 |\n| **Tomato salad**, basil, good olive oil | 10 |"
+          }
+        },
+        {
+          "type": "rich_text",
+          "section": {},
+          "props": {
+            "align": "center",
+            "heading": "Mains",
+            "content": "| Dish | Price |\n| :--- | ---: |\n| **Roast chicken**, lemon, potatoes | 21 |\n| **Grilled fish**, fennel, brown butter | 24 |\n| **Wild mushroom rice**, aged cheese | 18 |"
+          }
+        },
+        {
+          "type": "rich_text",
+          "section": {},
+          "props": {
+            "align": "center",
+            "heading": "Sweet",
+            "content": "| Dish | Price |\n| :--- | ---: |\n| **Chocolate tart**, sea salt | 9 |\n| **Baked peach**, vanilla cream | 8 |"
+          }
+        },
+        {
+          "type": "cta",
+          "section": {},
+          "props": {
+            "text": "Hungry?",
+            "primary": {
+              "label": "Book a table",
+              "url": "/contact",
+              "new": false
+            },
+            "size": "title"
+          }
+        }
+      ]
+    }
+  ],
+  "content": {
+    "categories": [
+      {
+        "name": "News",
+        "slug": "news",
+        "kind": "news"
+      }
+    ],
+    "news": [
+      {
+        "title": "The spring menu is here",
+        "slug": "spring-menu",
+        "standfirst": "Leeks, peas and the first strawberries.",
+        "hero_image_url": "art:strata:2",
+        "body": "This is an example post. Change it, or delete it.",
+        "category": "news",
+        "read_minutes": 1,
+        "days_ago": 3
+      }
+    ]
+  }
+}

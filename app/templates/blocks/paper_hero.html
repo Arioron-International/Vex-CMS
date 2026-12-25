@@ -1,0 +1,7 @@
+{% import "blocks/_m.html" as m with context %}
+{{ b.action('back', 'meta back-link', arrow='') }}
+<div class="article-head"{{ b.manage('research', paper.id) }}>
+  <span class="eyebrow hero-in">{{ b.rec('span', paper, 'reference_code') }}{% if paper.topic %} · {{ b.rec('span', paper, 'topic') }}{% endif %}</span>
+  {{ b.rec('h1', paper, 'title', 'title', key='paper-headline', data_lines='') }}
+</div>
+{% if b.on('toolbar') %}{{ m.toolbar('research', paper) }}{% endif %}

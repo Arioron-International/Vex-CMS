@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+{% block title %}Inbox{% endblock %}
+{% block crumbs %}<span>Operations</span><span class="sep">/</span><strong>Inbox</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Inbox</h1><p>Contact enquiries and job applications.</p></div></div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Enquiries</h2><span class="eyebrow">{{ submissions|length }}</span></div>
+  {% if names|length > 1 %}<div class="chips" style="margin-bottom:16px;">
+    <a class="chip {{ 'is-active' if not chosen }}" href="{{ url_for('admin.inbox') }}">All</a>
+    {% for key, name in names.items() %}<a class="chip {{ 'is-active' if chosen == key }}" href="{{ url_for('admin.inbox', form=key) }}">{{ name }} {{ counts[key] }}</a>{% endfor %}
+  </div>{% endif %}
+  {% if submissions %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>From</th><th>Subject</th><th>About</th><th>Received</th><th></th></tr></thead>
+    <tbody>
+      {% for s in submissions %}
+      <tr>
+        <td><span class="t-title">{{ s.name or ('—' if not s.email) }}</span><div class="t-sub">{{ s.email }}</div></td>
+        <td>{{ s.subject or '—' }}{% if (s.message or '')|length > 80 %}<details class="t-sub"><summary>{{ (s.message or '')|truncate(80) }}</summary><div style="white-space:pre-wrap; max-width:60ch; margin-top:8px;">{{ (s.message or '') }}</div></details>{% else %}<div class="t-sub">{{ (s.message or '') }}</div>{% endif %}
+          {% for question, answer in ((s.payload or {}).get('answers') or [] if s.form_key != 'contact' else []) %}<div class="t-sub" style="white-space:pre-wrap; overflow-wrap:anywhere; max-width:70ch;"><strong>{{ question }}:</strong> {{ answer }}</div>{% endfor %}
+          {% for key, value in (s.payload or {}).items() if s.form_key == 'contact' %}<div class="t-sub"><strong>{{ key|replace('_', ' ')|capitalize }}:</strong> {{ value }}</div>{% endfor %}</td>
+        <td class="t-sub">{% if s.form_key == 'contact' %}{{ s.enquiry_type or '—' }}{% else %}{{ (s.payload or {}).get('form') }}{% if (s.payload or {}).get('page') %}<div><a href="{{ s.payload.page }}">{{ s.payload.page }}</a></div>{% endif %}{% endif %}</td>
+        <td class="t-sub">{{ s.created_at.strftime('%d %b %Y') }}</td>
+        <td style="text-align:right; white-space:nowrap;">
+          {% if not s.is_read %}
+          <form method="post" action="{{ url_for('admin.inbox_read', submission_id=s.id) }}" style="display:inline;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="form" value="{{ chosen }}">
+            <button class="btn btn-quiet btn-sm" type="submit">Mark read</button>
+          </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('admin.inbox_delete', submission_id=s.id) }}" style="display:inline;"
+                onsubmit="return confirm('Delete this enquiry?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="form" value="{{ chosen }}">
+            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">No enquiries yet.</p>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Applications</h2><span class="eyebrow">{{ applications|length }}</span></div>
+  {% if applications %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Applicant</th><th>Role</th><th>Portfolio</th><th>Received</th></tr></thead>
+    <tbody>
+      {% for a in applications %}
+      <tr>
+        <td><span class="t-title">{{ a.name }}</span><div class="t-sub">{{ a.email }}</div></td>
+        <td>{{ a.job.title if a.job else '—' }}{% if (a.message or '')|length > 80 %}<details class="t-sub"><summary>{{ (a.message or '')|truncate(80) }}</summary><div style="white-space:pre-wrap; max-width:60ch; margin-top:8px;">{{ (a.message or '') }}</div></details>{% else %}<div class="t-sub">{{ (a.message or '') }}</div>{% endif %}</td>
+        <td class="t-sub">{% if a.portfolio_url and a.portfolio_url.lower().startswith(('http://', 'https://')) %}<a href="{{ a.portfolio_url }}" target="_blank" rel="noopener noreferrer">Link</a>{% else %}{{ a.portfolio_url or '—' }}{% endif %}</td>
+        <td class="t-sub">{{ a.created_at.strftime('%d %b %Y') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">No applications yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

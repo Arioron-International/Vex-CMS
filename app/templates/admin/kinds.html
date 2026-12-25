@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% block title %}Content types{% endblock %}
+{% block crumbs %}<span>Content</span><span class="sep">/</span><strong>Content types</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Content types</h1><p>Make your own kind of content, such as events, recipes or properties, with the fields you need.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('admin.kind_new') }}"><i class="fa-solid fa-plus"></i> New type</a>
+</div>
+{% if rows %}
+<div class="table-wrap"><table>
+  <thead><tr><th>Name</th><th>Address</th><th class="num">Fields</th><th class="num">Entries</th><th style="width:210px;"></th></tr></thead>
+  <tbody>{% for row in rows %}
+    <tr>
+      <td><a class="t-title" href="{{ url_for('admin.kind_edit', key=row.key) }}"><i class="{{ row.icon or 'fa-solid fa-shapes' }}" style="width:1.6em;"></i>{{ row.plural }}</a></td>
+      <td class="t-sub">{{ '/' ~ row.address if row.has_pages else 'No pages of its own' }}</td>
+      <td class="num">{{ row.fields|length }}</td><td class="num">{{ counts.get(row.key, 0) }}</td>
+      <td style="text-align:right;">
+        <a class="btn btn-quiet btn-sm" href="{{ url_for('admin.kind_edit', key=row.key) }}">Edit</a>
+        <a class="btn btn-quiet btn-sm" href="{{ url_for('admin.content_list', type_key=row.key) }}">Entries</a>
+      </td>
+    </tr>{% endfor %}
+  </tbody></table></div>
+{% else %}
+<div class="panel"><div class="empty"><h3>No types of your own yet</h3>
+  <p>News, products, careers and the other built-in types are switched on under Site settings.</p>
+  <a class="btn btn-primary" href="{{ url_for('admin.kind_new') }}">Make the first one</a></div></div>
+{% endif %}
+{% endblock %}

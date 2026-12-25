@@ -1,0 +1,20 @@
+{% import "blocks/_m.html" as m with context %}
+{% set all = data.scoped(data.papers, b('scope'), {'brand': brand, 'paper': paper}) %}
+{% if paper and b('scope') == 'others' %}{% set same = all|selectattr('topic', 'equalto', paper.topic)|list %}{% set all = same or all %}{% endif %}
+{% set lead = (all|selectattr('is_featured')|list + all)[0] if all and b.on('featured') else none %}
+{% set rows = (all|reject('sameas', lead)|list)[:b('count')|int] %}
+{% if all %}
+{{ m.head(b) }}
+{% if lead %}
+<div class="paper-lead"{{ b.manage('research', lead.id) }}>
+  <div class="reveal">
+    {{ b.rec('span', lead, 'reference_code', 'meta') }}
+    <h3><a href="{{ url_for('public.research_detail', slug=lead.slug) }}">{{ b.rec('span', lead, 'title', 'lead-title', key='paper-lead-title') }}</a></h3>
+    {{ b.rec('p', lead, 'abstract', 'lead-text', trunc=230, key='paper-lead-text') }}
+    <a class="link" href="{{ url_for('public.research_detail', slug=lead.slug) }}">{{ b.el('span', 'read_text') }} <span class="arw" aria-hidden="true">→</span></a>
+  </div>
+  <div class="reveal" data-reveal-delay="90">{% if lead.benchmark_list() %}{{ m.bench(b, lead) }}{% else %}<div class="frame" style="aspect-ratio:16/10">{{ b.rec_media(lead, 'hero_image_url') }}</div>{% endif %}</div>
+</div>
+{% endif %}
+{% if rows %}<div class="rows"{{ b.manage('research') }}>{% for item in rows %}{{ m.paper_row(b, item, loop.index0) }}{% endfor %}</div>{% endif %}
+{% endif %}

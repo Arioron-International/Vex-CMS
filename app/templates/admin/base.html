@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Platform{% endblock %} — Vex CMS</title>
+<meta name="robots" content="noindex">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" href="{{ url_for('static', filename='img/logo-icon.png') }}">
+
+<script>
+(function () {
+  try {
+    var stored = localStorage.getItem("vex-theme");
+    if (stored === "light" || stored === "dark") {
+      document.documentElement.setAttribute("data-theme", stored);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- EasyMDE's toolbar uses legacy v4 icon classes (fa fa-bold, etc.) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.css">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div class="layout">
+  <aside class="side">
+    <div class="side-brand">
+      <img src="{{ url_for('static', filename='img/logo-icon-dark.png') }}" alt="">
+      <span>Vex<small>CMS</small></span>
+    </div>
+
+    <div class="side-scroll">
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}">
+        <i class="fa-solid fa-gauge-high"></i> Dashboard
+      </a>
+      {% if current_user.can_publish %}
+      <a class="nav-item" href="{{ url_for('admin.builder') }}">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Edit site
+      </a>
+      {% endif %}
+
+      <div class="side-group">Content</div>
+      {% for key, ct in registry().items() if module_on(key) %}
+      <a class="nav-item {{ 'is-active' if request.view_args and request.view_args.get('type_key') == key }}"
+         href="{{ url_for('admin.content_list', type_key=key) }}">
+        <i class="{{ ct.icon }}"></i> {{ ct.plural }}
+      </a>
+      {% endfor %}
+
+      {% if current_user.can_manage_settings %}
+      <a class="nav-item {{ 'is-active' if request.endpoint in ('admin.kinds', 'admin.kind_new', 'admin.kind_edit') }}" href="{{ url_for('admin.kinds') }}">
+        <i class="fa-solid fa-shapes"></i> Content types
+      </a>
+      {% endif %}
+
+      <div class="side-group">Operations</div>
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.media' }}" href="{{ url_for('admin.media') }}">
+        <i class="fa-solid fa-photo-film"></i> Media
+      </a>
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.inbox' }}" href="{{ url_for('admin.inbox') }}">
+        <i class="fa-solid fa-inbox"></i> Inbox
+      </a>
+      <a class="nav-item " href="{{ url_for('admin.navigation') }}">
+        <i class="fa-solid fa-bars-staggered"></i> Navigation
+      </a>
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.redirects' }}" href="{{ url_for('admin.redirects') }}">
+        <i class="fa-solid fa-shuffle"></i> Redirects
+      </a>
+
+      <div class="side-group">Insight</div>
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.analytics' }}" href="{{ url_for('admin.analytics') }}">
+        <i class="fa-solid fa-chart-line"></i> Analytics
+      </a>
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.health' }}" href="{{ url_for('admin.health') }}">
+        <i class="fa-solid fa-heart-pulse"></i> Site health
+      </a>
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.audit' }}" href="{{ url_for('admin.audit') }}">
+        <i class="fa-solid fa-list-check"></i> Audit log
+      </a>
+
+      <div class="side-group">System</div>
+      {% if current_user.can_manage_users %}
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.users' }}" href="{{ url_for('admin.users') }}">
+        <i class="fa-solid fa-users-gear"></i> Users
+      </a>
+      {% endif %}
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.settings' }}" href="{{ url_for('admin.settings') }}">
+        <i class="fa-solid fa-sliders"></i> Site settings
+      </a>
+      {% if current_user.role == 'super_admin' %}
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.backups' }}" href="{{ url_for('admin.backups') }}">
+        <i class="fa-solid fa-box-archive"></i> Backups
+      </a>
+      {% endif %}
+      <a class="nav-item {{ 'is-active' if request.endpoint == 'admin.account' }}" href="{{ url_for('admin.account') }}">
+        <i class="fa-solid fa-user-shield"></i> My account
+      </a>
+      <a class="nav-item" href="{{ url_for('public.home') }}" target="_blank">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> View site
+      </a>
+      <a class="nav-item" href="{{ url_for('auth.logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign out
+      </a>
+    </div>
+  </aside>
+
+  <div class="side-backdrop" data-side-backdrop></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="side-toggle" data-side-toggle aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="crumbs">
+        {% block crumbs %}<strong>Dashboard</strong>{% endblock %}
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="palette-hint" data-palette-open>
+          <i class="fa-solid fa-magnifying-glass" style="font-size:0.78em;"></i>
+          <span>Search or jump to <kbd>⌘K</kbd></span>
+        </button>
+        <button class="btn btn-quiet btn-sm" data-theme-toggle aria-label="Switch theme">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+        <span class="topbar-user" style="font-size:0.85rem; color:var(--text-muted);">
+          {{ current_user.full_name or current_user.username }}
+          <span class="eyebrow" style="margin-left:6px;">{{ current_user.role_label }}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="flash flash-{{ 'error' if category == 'error' else 'success' }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+
+<!-- Command palette -->
+<div class="palette-backdrop" data-palette>
+  <div class="palette" role="dialog" aria-label="Command palette">
+    <input type="search" data-palette-input placeholder="Search content, or jump to a screen…" autocomplete="off">
+    <div class="palette-list" data-palette-list></div>
+  </div>
+</div>
+
+<!-- Media picker — reused by every "Browse" button on an image/gallery field -->
+<div class="palette-backdrop" data-media-picker>
+  <div class="palette media-picker" role="dialog" aria-label="Choose from media library">
+    <div class="media-picker-head">
+      <input type="search" data-media-picker-search placeholder="Search the media library…" autocomplete="off">
+      <span class="help" data-media-picker-hint></span>
+    </div>
+    <div class="media-picker-grid" data-media-picker-grid></div>
+    <div class="media-picker-foot" data-media-picker-foot hidden>
+      <button type="button" class="btn btn-primary btn-sm" data-media-picker-confirm>Add selected</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

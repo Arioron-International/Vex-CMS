@@ -1,0 +1,8 @@
+{% import "blocks/_m.html" as m with context %}
+{% set rows = data.scoped(data.jobs, b('scope'), {'brand': brand if not job else none, 'job': job})[:b('count')|int] %}
+{% if rows %}
+<div class="rail">
+  <div class="rail-head sticky-head reveal">{{ b.el('span', 'eyebrow', 'eyebrow') }}{{ b.el('h2', 'heading', b('head_size')) }}{{ b.el('p', 'note', 'head-note') }}{{ b.action('link') }}</div>
+  <div class="rows"{{ b.manage('jobs') }}>{% for item in rows %}{{ m.job_row(b, item, loop.index0) }}{% endfor %}</div>
+</div>
+{% endif %}

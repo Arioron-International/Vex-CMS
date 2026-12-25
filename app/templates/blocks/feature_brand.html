@@ -1,0 +1,16 @@
+{% import "blocks/_m.html" as m with context %}
+{% set item = data.brand(b('brand')) or (data.brands[0] if data.brands) %}
+{% if item %}
+<div class="focus"{{ b.manage('brands', item.id) }}>
+  <div class="focus-media reveal">{{ b.rec_media(item, 'hero_image_url', seed=brand_art(item)) }}</div>
+  <div class="focus-text reveal" data-reveal-delay="100">
+    {{ b.el('span', 'eyebrow', 'eyebrow') }}
+    {{ b.rec('h2', item, 'name', 'title', key='focus-name') }}
+    {{ b.rec('p', item, 'descriptor', 'focus-desc', key='focus-desc') }}
+    {{ b.rec('p', item, 'statement', 'heading serif-accent', key='focus-statement') }}
+    {{ b.rec('p', item, 'introduction', 'muted', key='focus-intro') }}
+    <a class="link" href="{{ url_for('public.brand_detail', slug=item.slug) }}">{{ b.el('span', 'link_text', tokens={'name': item.name}) }} <span class="arw" aria-hidden="true">→</span></a>
+  </div>
+  {% if b.on('facts') %}<div class="focus-facts reveal">{{ m.facts(b, item) }}</div>{% endif %}
+</div>
+{% endif %}

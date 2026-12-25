@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your site — Vex CMS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="{{ url_for('static', filename='img/logo-icon.png') }}">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<style>
+.setup { max-width: 760px; margin: 0 auto; padding: clamp(28px, 6vw, 72px) 20px; }
+.setup h1 { margin-bottom: 6px; } .setup > .sub { color: var(--text-muted); margin-bottom: 28px; }
+.kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; border: 0; padding: 0; margin: 0; }
+.kit { position: relative; display: block; cursor: pointer; border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--bg); }
+.kit input { position: absolute; opacity: 0; }
+.kit:has(input:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.kit:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.swatch { height: 64px; border-radius: 10px; margin-bottom: 12px; display: flex; align-items: end; gap: 6px; padding: 10px; border: 1px solid var(--line-soft); }
+.swatch b { font-size: 1.2rem; line-height: 1; flex: 1; } .swatch i { width: 26px; height: 12px; border-radius: 99px; }
+.kit strong { display: block; margin-bottom: 3px; } .kit span { color: var(--text-muted); font-size: 0.85rem; line-height: 1.45; display: block; }
+</style>
+</head>
+<body>
+<main class="setup">
+  <img src="{{ url_for('static', filename='img/logo-icon.png') }}" alt="" style="height:40px; margin-bottom:22px;">
+  <h1>Set up your site</h1>
+  <p class="sub">This takes a minute. The template is a starting point: you can change every page afterwards, but you pick it once.</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="panel">
+      <div class="panel-head"><h2>Your site</h2></div>
+      <div class="field"><label for="site_name">Site name</label><input id="site_name" name="site_name" type="text" required maxlength="120" value="{{ form.site_name }}"></div>
+      <div class="field"><label for="code">Setup code</label><input id="code" name="code" type="text" required autocomplete="off" value="{{ form.code }}">
+        <div class="help">{% if code_from_env %}The SETUP_CODE you set for this server.{% else %}Shown in the terminal when the site started, and saved on the server in instance/setup-code.txt.{% endif %} It proves the site is yours.</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Start from</h2></div>
+      <fieldset class="kits">
+        {% for kit in kits %}{% set t = kit.theme or {} %}
+        <label class="kit"><input type="radio" name="kit" value="{{ kit.key }}"{{ ' checked' if form.kit == kit.key or (not form.kit and loop.first) }}>
+          <div class="swatch" style="background:{{ css_value(t.light_bg, '#FAFAFF') }}; color:{{ css_value(t.light_text, '#1C1C1C') }}"><b>Aa</b><i style="background:{{ css_value(t.light_accent, '#1C1C1C') }}"></i><i style="background:{{ css_value(t.light_sunken, '#ECEBE4') }}"></i></div>
+          <strong>{{ kit.name }}</strong><span>{{ kit.description }}</span></label>
+        {% endfor %}
+      </fieldset>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Your account</h2></div>
+      <div class="grid-2">
+        <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" required minlength="3" autocomplete="username" value="{{ form.username }}"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" value="{{ form.email }}"><div class="help">Also used as the site's contact address.</div></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required minlength="10" autocomplete="new-password"><div class="help">At least 10 characters.</div></div>
+        <div class="field"><label for="confirm">Password again</label><input id="confirm" name="confirm" type="password" required minlength="10" autocomplete="new-password"></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Create my site</button>
+  </form>
+</main>
+</body>
+</html>

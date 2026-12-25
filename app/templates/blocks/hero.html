@@ -1,0 +1,17 @@
+<div class="hero hero--{{ b('layout') }}{% if b('art') == 'none' %} hero--plain{% endif %}">
+  <div class="hero-text">
+    {{ b.el('span', 'eyebrow', 'eyebrow hero-in') }}
+    {{ b.el('h1', 'heading', 'display', data_lines='') }}
+    <div class="hero-foot hero-in">
+      {{ b.el('p', 'intro', 'hero-intro') }}
+      <div class="btn-row">{{ b.action('primary', 'btn btn--solid') }}{{ b.action('secondary', 'btn btn--quiet') }}</div>
+    </div>
+  </div>
+  {% if b('art') == 'sheet' %}
+  <div class="hero-art hero-art--sheet" aria-hidden="true">
+    <canvas data-sheet data-depth="{{ b('depth') }}"></canvas>
+    {% if b.on('nodes') %}{% for brand in data.brands %}<a class="sheet-node" tabindex="-1" href="{{ url_for('public.brand_detail', slug=brand.slug) }}" data-node><i></i>{{ b.rec('span', brand, 'name') }}</a>{% endfor %}{% endif %}
+  </div>
+  {% elif b('art') == 'media' %}<div class="hero-art">{{ b.media('image', 'hero-image', eager=true) }}</div>{% endif %}
+</div>
+{% if b('scroll') %}<div class="scroll-cue hero-in"><span class="bar" aria-hidden="true"></span>{{ b.el('span', 'scroll', 'meta') }}</div>{% endif %}

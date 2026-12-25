@@ -1,0 +1,5 @@
+{% import "blocks/_m.html" as m with context %}
+<div class="identity">
+  <div class="identity-media reveal">{{ b.rec_media(brand, 'hero_image_url', seed=brand_art(brand), alt=brand.name) }}<span class="index-plate-code">{{ brand.code }}</span></div>
+  <div class="reveal" data-reveal-delay="90">{{ b.el('span', 'eyebrow', 'eyebrow') }}{{ m.facts(b, brand) }}{% if b.on('show_approach') %}{{ b.rec('p', brand, 'approach', 'muted small') }}{% endif %}</div>
+</div>

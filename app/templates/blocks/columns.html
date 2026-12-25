@@ -1,0 +1,3 @@
+<div class="auto-grid" style="--cols:{{ b('columns') }}">
+  {% for i in b.each('items') %}<div class="reveal">{% if i('image') %}<div class="tile-media">{{ i.media('image') }}</div>{% endif %}{{ i.markdown('content') }}{{ i.action('link') }}</div>{% endfor %}
+</div>

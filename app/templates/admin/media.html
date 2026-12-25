@@ -1,0 +1,100 @@
+{% extends "admin/base.html" %}
+{% block title %}Media{% endblock %}
+{% block crumbs %}<span>Operations</span><span class="sep">/</span><strong>Media</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Media</h1><p>Images and files referenced across the site.</p></div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Upload</h2></div>
+  <form method="post" enctype="multipart/form-data" data-upload-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="dropzone" data-dropzone for="m-files">
+      <input id="m-files" type="file" name="files" multiple hidden
+             accept="image/*,video/*,audio/*,.pdf,.svg">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <p><strong>Drop files here</strong> or click to choose</p>
+      <p class="help" style="margin:0;">Images, video, audio or PDF. Up to 200MB each.</p>
+      <div class="dropzone-list" data-dropzone-list></div>
+    </label>
+    <button class="btn btn-primary" type="submit" style="margin-top:14px;">Upload</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Or add by URL</h2></div>
+  <form method="post" class="grid-2">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="m-url">File URL <span class="req">*</span></label>
+      <input id="m-url" type="url" name="url" placeholder="https://…"></div>
+    <div class="field"><label for="m-alt">Alt text</label>
+      <input id="m-alt" type="text" name="alt_text" placeholder="What the image shows">
+      <div class="help">Required for accessibility. Describe the content, not the file.</div></div>
+    <div class="field"><label for="m-caption">Caption</label><input id="m-caption" type="text" name="caption"></div>
+    <div class="field"><label for="m-credit">Credit</label><input id="m-credit" type="text" name="credit"></div>
+    <div><button class="btn btn-quiet" type="submit">Add reference</button></div>
+  </form>
+</div>
+
+<div class="panel" style="padding:14px 16px;">
+  <form method="get" style="display:flex; gap:10px;">
+    <input type="search" name="q" value="{{ term }}" placeholder="Search filename, alt text or tags…" style="max-width:320px;">
+    <button class="btn btn-quiet btn-sm" type="submit">Search</button>
+  </form>
+</div>
+
+{% if assets %}
+<div class="media-grid">
+  {% for asset in assets %}
+  <div class="media-item">
+    <div class="media-thumb">
+      {% if asset.kind == 'image' %}
+      <img src="{{ asset.url }}" alt="{{ asset.alt_text }}" loading="lazy">
+      {% elif asset.kind == 'video' %}
+      <video src="{{ asset.url }}" muted preload="metadata"></video>
+      <i class="fa-solid fa-circle-play media-thumb-icon" aria-hidden="true"></i>
+      {% elif asset.kind == 'audio' %}
+      <i class="fa-solid fa-music media-thumb-icon" aria-hidden="true"></i>
+      {% elif asset.kind == 'pdf' %}
+      <i class="fa-solid fa-file-pdf media-thumb-icon" aria-hidden="true"></i>
+      {% else %}
+      <i class="fa-solid fa-file media-thumb-icon" aria-hidden="true"></i>
+      {% endif %}
+    </div>
+    <div class="media-meta">
+      <div class="name">{{ asset.filename }}</div>
+      <div class="sub">
+        {% if asset.kind == 'image' %}
+          {% if asset.alt_text %}alt set{% else %}<span class="warn-dot">no alt text</span>{% endif %}
+        {% else %}
+          {{ asset.kind|capitalize }}
+        {% endif %}
+        {% if asset.byte_size %} · {{ asset.size_label }}{% endif %}
+      </div>
+      <button type="button" class="btn btn-quiet btn-sm" data-copy-url="{{ asset.url }}" style="width:100%; margin-top:9px;">
+        <i class="fa-solid fa-link"></i> Copy URL
+      </button>
+      <form method="post" action="{{ url_for('admin.media_update', asset_id=asset.id) }}" style="margin-top:9px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="text" name="alt_text" value="{{ asset.alt_text }}" placeholder="Alt text" style="font-size:0.8rem;">
+        <input type="text" name="caption" value="{{ asset.caption }}" placeholder="Caption" style="font-size:0.8rem; margin-top:6px;">
+        <input type="hidden" name="credit" value="{{ asset.credit }}">
+        <button class="btn btn-quiet btn-sm" type="submit" style="width:100%; margin-top:7px;">Save</button>
+      </form>
+      <form method="post" action="{{ url_for('admin.media_delete', asset_id=asset.id) }}"
+            onsubmit="return confirm('Remove this asset? Pages referencing it will show a broken image.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-danger btn-sm" type="submit" style="width:100%; margin-top:6px;">Remove</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="panel"><div class="empty">
+  <h3>The library is empty</h3>
+  <p>Upload a file above, or add one by URL. Add alt text once it's here — nothing should ship without it.</p>
+</div></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% if data.articles %}
+<div class="newsroom-strip"{{ b.manage('news') }}>
+  <span class="newsroom-strip-label">{{ b.icon('icon') }}{{ b.el('span', 'text') }}</span>
+  <div class="newsroom-strip-items">
+    {% for item in data.articles[:b('count')|int] %}
+    <a class="newsroom-strip-item" href="{{ url_for('public.news_article', slug=item.slug) }}">{{ b.rec('span', item, 'title', 'newsroom-strip-title') }}<span class="meta">{{ day(item.published_at, 'day') }}</span></a>
+    {% endfor %}
+  </div>
+  {{ b.action('link', 'link newsroom-strip-all') }}
+</div>
+{% endif %}

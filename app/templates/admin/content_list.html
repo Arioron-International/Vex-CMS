@@ -1,0 +1,132 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ ct.plural }}{% endblock %}
+{% block crumbs %}<span>Content</span><span class="sep">/</span><strong>{{ ct.plural }}</strong>{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ ct.plural }}</h1>
+    <p>{{ ct.description }}</p>
+  </div>
+  <div class="btn-row">
+    {% if ct.custom and current_user.can_manage_settings %}
+    <a class="btn btn-quiet" href="{{ url_for('admin.kind_edit', key=ct.key) }}"><i class="fa-solid fa-sliders"></i> Fields and settings</a>
+    {% endif %}
+    <a class="btn btn-primary" href="{{ url_for('admin.content_new', type_key=ct.key) }}">
+      <i class="fa-solid fa-plus"></i> New {{ ct.label.lower() }}
+    </a>
+  </div>
+</div>
+
+<div class="panel" style="padding:14px 16px;">
+  <form method="get" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+    <input type="search" name="q" value="{{ term }}" placeholder="Filter by title…"
+           style="max-width:280px;">
+    {% if ct.publishable %}
+    <div class="chips">
+      <a class="chip {{ 'is-active' if not status_filter }}" href="{{ url_for('admin.content_list', type_key=ct.key) }}">
+        All {{ items|length if not status_filter and not term else '' }}
+      </a>
+      {% for value in statuses.ALL %}
+      {% if counts.get(value) %}
+      <a class="chip {{ 'is-active' if status_filter == value }}"
+         href="{{ url_for('admin.content_list', type_key=ct.key, status=value) }}">
+        {{ statuses.LABELS[value] }} {{ counts.get(value) }}
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    <button class="btn btn-quiet btn-sm" type="submit">Filter</button>
+  </form>
+</div>
+
+{% if items %}
+<form method="post" action="{{ url_for('admin.content_bulk', type_key=ct.key) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="panel" style="padding:10px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <span class="eyebrow">Bulk action</span>
+    <select name="action" style="max-width:190px;">
+      <option value="{{ statuses.PUBLISHED }}">Publish</option>
+      <option value="{{ statuses.DRAFT }}">Move to draft</option>
+      <option value="{{ statuses.ARCHIVED }}">Archive</option>
+      <option value="delete">Delete</option>
+    </select>
+    <button class="btn btn-quiet btn-sm" type="submit"
+            onclick="return confirm('Apply this action to the selected records?');">
+      Apply to selected
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:38px;"><input type="checkbox" data-select-all aria-label="Select all"></th>
+          {% for name, label in ct.list_columns %}<th>{{ label }}</th>{% endfor %}
+          <th style="width:150px;"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><input type="checkbox" name="selected" value="{{ item.id }}" data-row-select aria-label="Select"></td>
+          {% for name, label in ct.list_columns %}
+          <td>
+            {% set value = item[name] if not ct.custom or name in ('title', 'status') else record_text(item, name) %}
+            {% if name == 'status' %}
+              <span class="status status-{{ value }}">{{ item.status_label() if item.status_label is callable else item.status_label }}</span>
+            {% elif value.__class__.__name__ == 'datetime' %}
+              <span class="t-sub">{{ value.strftime('%d %b %Y') }}</span>
+            {% elif value is sameas true %}
+              Yes
+            {% elif value is sameas false %}
+              <span class="t-sub">No</span>
+            {% elif loop.first %}
+              <a class="t-title" href="{{ url_for('admin.content_edit', type_key=ct.key, item_id=item.id) }}">
+                {{ value }}
+              </a>
+            {% else %}
+              {{ value or '—' }}
+            {% endif %}
+          </td>
+          {% endfor %}
+          <td style="text-align:right;">
+            <a class="btn btn-quiet btn-sm" href="{{ url_for('admin.content_edit', type_key=ct.key, item_id=item.id) }}">Edit</a>
+            {% if ct.key == 'pages' and current_user.can_publish %}
+            <a class="btn btn-quiet btn-sm" href="{{ url_for('admin.builder', url=url_for('public.custom_page', slug=item.slug)) }}">Edit visually</a>
+            {% endif %}
+            {% if ct.public_endpoint and item.status == statuses.PUBLISHED %}
+            <a class="btn btn-quiet btn-sm" target="_blank"
+               href="{{ ct.url(item) }}">View</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</form>
+{% else %}
+<div class="panel">
+  <div class="empty">
+    <h3>No {{ ct.plural.lower() }} yet</h3>
+    <p>
+      {% if term or status_filter %}
+        Nothing matches this filter. Clear it to see everything.
+      {% else %}
+        {{ ct.description }} Create the first one to get started.
+      {% endif %}
+    </p>
+    {% if term or status_filter %}
+    <a class="btn btn-quiet" href="{{ url_for('admin.content_list', type_key=ct.key) }}">Clear filter</a>
+    {% else %}
+    <a class="btn btn-primary" href="{{ url_for('admin.content_new', type_key=ct.key) }}">
+      New {{ ct.label.lower() }}
+    </a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

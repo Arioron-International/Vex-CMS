@@ -1,0 +1,3 @@
+{% set src = safe_url(b('url')) %}
+{% if src.startswith('https://') %}<iframe class="fl-embed" src="{{ src }}" title="{{ b('title') or 'Embedded page' }}" style="height:{{ b('height')|float }}px" loading="lazy" allowfullscreen></iframe>
+{% elif cms_mode() == 'edit' %}<p class="media-empty">Paste an address that starts with https in the panel.</p>{% endif %}

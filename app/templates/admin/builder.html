@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit site — Vex CMS</title>
+<meta name="robots" content="noindex">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" href="{{ url_for('static', filename='img/logo-icon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/builder.css') }}">
+</head>
+<body>
+<header class="bar">
+  <a class="bar-exit" href="{{ url_for('admin.dashboard') }}" title="Back to the dashboard"><i class="fa-solid fa-arrow-left"></i><span>Dashboard</span></a>
+  <button class="pick" id="page-pick" aria-haspopup="true"><i class="fa-regular fa-file"></i><span id="page-name">…</span><i class="fa-solid fa-chevron-down"></i></button>
+  <span class="save-state" id="save-state" role="status"></span>
+  <span class="grow"></span>
+  <div class="seg" role="group" aria-label="Screen size">
+    <button data-device="desktop" class="is-on" title="Computer"><i class="fa-solid fa-display"></i></button>
+    <button data-device="tablet" title="Tablet"><i class="fa-solid fa-tablet-screen-button"></i></button>
+    <button data-device="mobile" title="Phone"><i class="fa-solid fa-mobile-screen"></i></button>
+  </div>
+  <button class="icon-btn" id="scheme" title="See it in light or dark"><i class="fa-solid fa-circle-half-stroke"></i></button>
+  <span class="bar-line"></span>
+  <button class="icon-btn" id="undo" title="Undo (Ctrl Z)" disabled><i class="fa-solid fa-rotate-left"></i></button>
+  <button class="icon-btn" id="redo" title="Redo (Ctrl Shift Z)" disabled><i class="fa-solid fa-rotate-right"></i></button>
+  <a class="btn quiet" id="preview" target="_blank" href="#">Preview</a>
+  <button class="btn solid" id="publish">Publish<span class="count" id="pending-count" hidden></span></button>
+</header>
+<div class="work">
+  <nav class="rail" aria-label="Editor">
+    <button data-panel="sections" class="is-on"><i class="fa-solid fa-layer-group"></i>Sections</button>
+    <button data-panel="add"><i class="fa-solid fa-plus"></i>Add</button>
+    <button data-panel="pages"><i class="fa-regular fa-copy"></i>Pages</button>
+    <button data-panel="design"><i class="fa-solid fa-palette"></i>Design</button>
+    <button data-panel="menus"><i class="fa-solid fa-bars"></i>Menus</button>
+    <button data-panel="wording"><i class="fa-solid fa-font"></i>Wording</button>
+    <button data-panel="page"><i class="fa-solid fa-gear"></i>Page</button>
+    <button data-panel="history"><i class="fa-solid fa-clock-rotate-left"></i>History</button>
+    <button data-panel="help" class="push"><i class="fa-regular fa-circle-question"></i>Help</button>
+  </nav>
+  <aside class="side" id="left" aria-label="Panel"></aside>
+  <main class="stage" id="stage"><div class="stage-in"><iframe id="frame" title="Your site"></iframe><div class="busy" id="busy"><i class="fa-solid fa-circle-notch fa-spin"></i></div></div></main>
+  <aside class="side side--right" id="right" aria-label="Selected item"></aside>
+</div>
+<div id="layer"></div>
+<div class="toasts" id="toasts" role="status"></div>
+<script type="application/json" id="boot">{{ boot|tojson }}</script>
+<script src="{{ url_for('static', filename='js/builder-diagram.js') }}"></script>
+<script src="{{ url_for('static', filename='js/builder-controls.js') }}"></script>
+<script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+</body>
+</html>

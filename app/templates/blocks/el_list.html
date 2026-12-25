@@ -1,0 +1,2 @@
+{% set tag = 'ol' if b('look') == 'numbers' else 'ul' %}
+<{{ tag }} class="fl-list fl-list--{{ b('look') }}">{% for i in b.each('items') %}<li>{% if b('look') == 'icon' %}{{ b.icon('icon') }}{% endif %}{{ i.el('span', 'text') }}</li>{% endfor %}</{{ tag }}>

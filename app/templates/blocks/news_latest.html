@@ -1,0 +1,23 @@
+{% import "blocks/_m.html" as m with context %}
+{% set rows = data.scoped(data.articles, b('scope'), {'brand': brand, 'article': article})[:b('count')|int] %}
+{% if rows %}
+{{ m.head(b) }}
+{% if b('layout') == 'lead' %}
+<div class="lead-grid"{{ b.manage('news') }}>
+  {% set lead = rows[0] %}
+  <a class="lead-story reveal" href="{{ url_for('public.news_article', slug=lead.slug) }}"{{ b.manage('news', lead.id) }}>
+    <div class="lead-story-media">{{ b.rec_media(lead, 'hero_image_url', key='news-lead') }}</div>
+    <div>
+      {{ m.story_meta(b, lead) }}
+      {{ b.rec('h3', lead, 'title', 'lead-title', key='news-lead-title') }}
+      {{ b.rec('p', lead, 'standfirst', 'lead-text', key='news-lead-text') }}
+    </div>
+  </a>
+  <div class="story-stack">{% for item in rows[1:] %}{{ m.story_row(b, item, loop.index0) }}{% endfor %}</div>
+</div>
+{% elif b('layout') == 'grid' %}
+<div class="auto-grid" style="--cols:3"{{ b.manage('news') }}>{% for item in rows %}{{ m.story_card(b, item, loop.index0) }}{% endfor %}</div>
+{% else %}
+<div class="story-stack story-stack--two"{{ b.manage('news') }}>{% for item in rows %}{{ m.story_row(b, item, loop.index0, 120) }}{% endfor %}</div>
+{% endif %}
+{% endif %}

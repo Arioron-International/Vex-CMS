@@ -1,0 +1,9 @@
+{% import "blocks/_m.html" as m with context %}
+{{ b.action('back', 'meta back-link', arrow='') }}
+<div class="article-head"{{ b.manage('news', article.id) }}>
+  <span class="eyebrow hero-in">{% if article.category %}{{ b.rec('span', article.category, 'name') }}{% endif %}{% if article.brand %} · {{ b.rec('span', article.brand, 'name', key='article-brand') }}{% endif %}</span>
+  {{ b.rec('h1', article, 'title', 'title', key='article-headline', data_lines='') }}
+  {{ b.rec('p', article, 'standfirst', 'article-deck hero-in') }}
+  <span class="meta hero-in">{{ day(article.published_at) }}{% if article.author %} · {{ b.rec('span', article.author, 'name', key='article-author') }}{% endif %} · {{ label('read_minutes', tokens={'minutes': article.read_minutes}) }}</span>
+</div>
+{% if b.on('toolbar') %}{{ m.toolbar('article', article) }}{% endif %}

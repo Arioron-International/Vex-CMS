@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% block title %}Site health{% endblock %}
+{% block crumbs %}<span>Insight</span><span class="sep">/</span><strong>Site health</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Site health</h1><p>Every warning states what to do about it. This site runs Vex CMS {{ version }}.</p></div></div>
+
+<div class="panel">
+  {% if issues %}
+    {% for issue in issues %}
+    <div class="issue level-{{ issue.level }}">
+      <h3>{{ issue.title }}</h3>
+      <p>{{ issue.fix }}</p>
+      {% if issue['items'] %}
+      <ul style="margin:8px 0 0; padding-left:18px; font-size:0.85rem; color:var(--text-muted);">
+        {% for ct, item in issue['items'] %}
+        <li><a href="{{ url_for('admin.content_edit', type_key=ct.key, item_id=item.id) }}">{{ ct.display_name(item) }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if issue.endpoint %}
+      <a class="btn btn-quiet btn-sm" style="margin-top:10px;" href="{{ url_for(issue.endpoint) }}">Go fix it</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="empty"><h3>Nothing needs attention</h3><p>No missing metadata, no untagged media, no broken paths.</p></div>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Paths returning 404</h2><a class="eyebrow" href="{{ url_for('admin.redirects') }}">Redirects →</a></div>
+  {% if not_founds %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Path</th><th>Referrer</th><th class="num">Hits</th><th>Last seen</th></tr></thead>
+    <tbody>
+      {% for entry in not_founds %}
+      <tr>
+        <td>{{ entry.path }}</td>
+        <td class="t-sub">{{ entry.referrer or 'direct' }}</td>
+        <td class="num">{{ entry.hit_count }}</td>
+        <td class="t-sub">{{ entry.last_seen_at.strftime('%d %b %Y') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">No 404s recorded.</p>
+  {% endif %}
+</div>
+{% endblock %}

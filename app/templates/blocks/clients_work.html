@@ -1,0 +1,32 @@
+{% import "blocks/_m.html" as m with context %}
+{% if data.clients %}
+{{ m.head(b) }}
+<div class="client-strip"{{ b.manage('clients') }}>
+  {% for c in data.clients %}<span class="client-pill reveal" data-reveal-delay="{{ loop.index0 * 40 }}">{{ b.rec_media(c, 'logo_url', auto=false) if c.logo_url }}{{ b.rec('span', c, 'name') }}{{ m.flagship() if c.is_flagship }}</span>{% endfor %}
+</div>
+{% set showcased = data.clients|selectattr('gallery')|list %}
+{% if showcased and b.on('show_work') %}
+<div class="work">
+  {{ b.el('span', 'work_label', 'eyebrow') }}
+  <div class="auto-grid" style="--cols:2">
+    {% for c in showcased if c.gallery_list() %}
+    <a class="work-item reveal" data-reveal-delay="{{ loop.index0 * 70 }}"{% if c.project_url %} href="{{ safe_url(c.project_url) }}" target="_blank" rel="noopener"{% endif %}>
+      <div{{ b.zone(c, 'gallery', 'frame', kind='gallery') }} style="aspect-ratio:16/10"><img src="{{ safe_url(c.gallery_list()[0]) }}" alt="{{ c.name }}" loading="lazy"></div>
+      <span class="work-name">{{ b.rec('span', c, 'name') }}{{ m.flagship() if c.is_flagship }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% set quotes = data.clients|selectattr('testimonial')|list %}
+{% if quotes and b.on('show_quotes') %}
+<div class="auto-grid quotes" style="--cols:3">
+  {% for c in quotes %}
+  <blockquote class="quote reveal" data-reveal-delay="{{ loop.index0 * 80 }}">
+    <p>“{{ b.rec('span', c, 'testimonial') }}”</p>
+    <footer>{{ b.rec('span', c, 'person_name', 'quote-name') }}{{ b.rec('span', c, 'person_title', 'meta') }}</footer>
+  </blockquote>
+  {% endfor %}
+</div>
+{% endif %}
+{% endif %}

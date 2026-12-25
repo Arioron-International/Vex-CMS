@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block crumbs %}<span>Insight</span><span class="sep">/</span><strong>Audit log</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Audit log</h1><p>Who changed what, and when.</p></div></div>
+
+<div class="panel" style="padding:14px 16px;">
+  <div class="chips">
+    <a class="chip {{ 'is-active' if not active_action }}" href="{{ url_for('admin.audit') }}">All actions</a>
+    {% for action in actions %}
+    <a class="chip {{ 'is-active' if active_action == action }}" href="{{ url_for('admin.audit', action=action) }}">
+      {{ action.replace('_', ' ') }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+    <tbody>
+      {% for entry in entries %}
+      <tr>
+        <td class="t-sub" style="white-space:nowrap;">{{ entry.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <td class="t-title">{{ entry.actor_name }}</td>
+        <td>{{ entry.action.replace('_', ' ') }}</td>
+        <td class="t-sub">{{ entry.summary }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="t-sub" style="padding:26px;">No entries recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

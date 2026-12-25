@@ -1,0 +1,15 @@
+{% import "blocks/_m.html" as m with context %}
+{{ b.action('back', 'meta back-link', arrow='') }}
+<div class="page-hero"{{ b.manage('products', product.id) }}>
+  <div class="page-hero-main">
+    {% if product.logo_url %}{{ b.rec_media(product, 'logo_url', 'entity-logo entity-logo--lg', auto=false) }}{% endif %}
+    {% if product.brand %}{{ b.rec('span', product.brand, 'name', 'eyebrow hero-in', key='product-brand') }}{% else %}<span class="eyebrow hero-in">{{ site.site_name }}</span>{% endif %}
+    {{ b.rec('h1', product, 'name', 'page-title', data_lines='') }}
+    {{ b.rec('p', product, 'tagline', 'lede hero-in') }}
+  </div>
+  <div class="page-hero-side hero-in">
+    <div class="tag-row">{{ label('status.' ~ product.status, cls='chip') }}{{ m.flagship() if product.is_flagship }}</div>
+    {% if product.access_url %}<a class="btn btn--solid" href="{{ safe_url(product.access_url) }}" target="_blank" rel="noopener">{{ b.el('span', 'open' if product.status == 'live' else 'learn') }} ↗</a>{% endif %}
+    {{ b.rec('p', product, 'access_note', 'muted small') }}
+  </div>
+</div>

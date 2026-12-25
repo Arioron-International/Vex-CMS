@@ -1,0 +1,7 @@
+{% import "blocks/_m.html" as m with context %}
+<div class="split">
+  <div class="split-head reveal">
+    {{ b.el('span', 'eyebrow', 'eyebrow') }}{{ b.el('h2', 'heading', b('head_size')) }}{{ b.paras('body') }}{{ b.action('link') }}
+  </div>
+  <div class="split-body">{{ m.metrics(b, data.metrics(b('group'))) }}</div>
+</div>

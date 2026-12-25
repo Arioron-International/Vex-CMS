@@ -1,0 +1,1 @@
+{% if product.hero_image_url or b.on('drawn') or cms_mode() == 'edit' and store_value(product, 'hero_image_url') %}<div class="frame frame--wide reveal">{{ b.rec_media(product, 'hero_image_url', auto=b.on('drawn'), alt=product.name) }}</div>{% endif %}

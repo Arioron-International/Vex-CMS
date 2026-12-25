@@ -1,0 +1,17 @@
+{% import "blocks/_m.html" as m with context %}
+<div{{ b.manage('brands') }}>
+{% for item in data.brands %}
+<article class="entry reveal"{{ b.manage('brands', item.id) }}>
+  <div class="entry-num">{% if item.logo_url %}{{ b.rec_media(item, 'logo_url', 'entity-logo', auto=false) }}{% else %}<span class="meta">{{ '%02d'|format(loop.index) }}</span>{% endif %}</div>
+  <div class="entry-main">
+    <h2 class="entry-title"><a href="{{ url_for('public.brand_detail', slug=item.slug) }}">{{ b.rec('span', item, 'name') }}</a>{{ m.flagship() if item.is_flagship }}</h2>
+    {{ b.rec('p', item, 'descriptor', 'meta') }}
+    {{ b.rec('p', item, 'introduction', 'muted') }}
+    {% set caps = item.capability_list()[:b('chips')|int] %}
+    {% if caps %}<div{{ b.zone(item, 'capabilities', 'tag-row') }}>{% for cap in caps %}<span class="chip">{{ cap }}</span>{% endfor %}</div>{% endif %}
+    <a class="link" href="{{ url_for('public.brand_detail', slug=item.slug) }}">{{ b.el('span', 'read_text') }} <span class="arw" aria-hidden="true">→</span></a>
+  </div>
+  <a class="entry-media" href="{{ url_for('public.brand_detail', slug=item.slug) }}" tabindex="-1" aria-hidden="true">{{ b.rec_media(item, 'hero_image_url', seed=brand_art(item)) }}</a>
+</article>
+{% endfor %}
+</div>

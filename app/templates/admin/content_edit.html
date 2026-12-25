@@ -1,0 +1,316 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ ct.display_name(item) if item.id else 'New ' + ct.label }}{% endblock %}
+{% block crumbs %}
+<a href="{{ url_for('admin.content_list', type_key=ct.key) }}">{{ ct.plural }}</a>
+<span class="sep">/</span>
+<strong>{{ ct.display_name(item) if item.id else 'New ' + ct.label.lower() }}</strong>
+{% endblock %}
+
+{% block content %}
+
+<div data-recovery hidden class="flash" style="border-color:#A9761E;">
+  A local draft of this record was kept at <span data-recovery-time></span>.
+  <button type="button" class="btn btn-quiet btn-sm" data-recovery-apply>Restore it</button>
+  <button type="button" class="btn btn-quiet btn-sm" data-recovery-dismiss>Discard</button>
+</div>
+
+<div class="page-head">
+  <div>
+    <h1>{{ ct.display_name(item) if item.id else 'New ' + ct.label.lower() }}</h1>
+    <p>
+      {% if item.id and ct.publishable %}
+      <span class="status status-{{ item.status }}">{{ item.status_label }}</span>
+      &nbsp;Last updated {{ item.updated_at.strftime('%d %b %Y, %H:%M') if item.updated_at }}
+      {% else %}
+      {{ ct.description }}
+      {% endif %}
+    </p>
+  </div>
+  <div class="btn-row">
+    {% set live = item.id and ct.public_endpoint and item.status == statuses.PUBLISHED %}
+    {% if current_user.can_publish and item.id and (ct.key == 'pages' or live or (ct.custom and ct.public_endpoint)) %}
+    <a class="btn btn-quiet" href="{{ url_for('admin.builder', url=ct.url(item)) }}">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> Edit visually
+    </a>
+    {% endif %}
+    {% if item.id and ct.public_endpoint and item.status == statuses.PUBLISHED %}
+    <a class="btn btn-quiet" target="_blank" href="{{ ct.url(item) }}">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i> View live
+    </a>
+    {% endif %}
+    <button class="btn btn-primary" type="submit" form="editor-form">Save</button>
+  </div>
+</div>
+
+<div class="editor">
+  <!-- Main fields -->
+  <div>
+    <form method="post" id="editor-form" data-editor-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Content</h2>
+          <span class="eyebrow" data-save-status>Saved</span>
+        </div>
+
+        {% for field in ct.fields_in('content') %}
+        <div class="field">
+          <label for="f-{{ field.name }}">
+            {{ field.label }}{% if field.required %} <span class="req">*</span>{% endif %}
+          </label>
+
+          {% if field.type == 'checkbox' %}
+          <div class="check">
+            <input type="checkbox" id="f-{{ field.name }}" name="{{ field.name }}"
+                   {{ 'checked' if item[field.name] }}>
+            <span class="help" style="margin:0;">{{ field.help_text }}</span>
+          </div>
+
+          {% elif field.type in ['textarea', 'richtext'] %}
+          <textarea id="f-{{ field.name }}" name="{{ field.name }}"
+                    class="{{ 'tall' if field.type == 'richtext' }}"
+                    {% if field.type == 'richtext' %}data-markdown-editor{% endif %}
+                    {{ 'required' if field.required and field.type != 'richtext' }}>{{ item[field.name] or '' }}</textarea>
+          {% if field.type == 'richtext' %}
+          <div class="help">Markdown — headings, **bold**, lists, blockquotes, ``` code ```, tables and images.</div>
+          {% elif field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+
+          {% elif field.type == 'select' %}
+          <select id="f-{{ field.name }}" name="{{ field.name }}">
+            {% for option in field.options %}
+            <option value="{{ option }}" {{ 'selected' if item[field.name] == option }}>{{ option or 'None' }}</option>
+            {% endfor %}
+          </select>
+
+          {% elif field.type == 'relation' %}
+          <select id="f-{{ field.name }}" name="{{ field.name }}">
+            <option value="">None</option>
+            {% for value, name in field.choices() %}
+            <option value="{{ value }}" {{ 'selected' if item[field.name] == value }}>{{ name }}</option>
+            {% endfor %}
+          </select>
+
+          {% elif field.type == 'image' %}
+          <div class="image-field" data-image-field>
+            <div class="image-field-preview" data-image-preview
+                 {% if not item[field.name] %}hidden{% endif %}>
+              <img src="{{ item[field.name] or '' }}" alt="">
+            </div>
+            <div class="image-field-row">
+              <input id="f-{{ field.name }}" type="text" name="{{ field.name }}"
+                     value="{{ item[field.name] if item[field.name] is not none else '' }}"
+                     placeholder="https://… or upload a file" data-image-url>
+              <button type="button" class="btn btn-quiet btn-sm" data-image-upload-trigger>
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload
+              </button>
+              <button type="button" class="btn btn-quiet btn-sm" data-media-browse-trigger data-media-browse-mode="single">
+                <i class="fa-solid fa-images"></i> Browse
+              </button>
+              <input type="file" hidden data-image-upload-input
+                     accept="image/*,video/*,.pdf,.svg">
+            </div>
+            <div class="help" data-image-status></div>
+          </div>
+          {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+
+          {% elif field.type == 'gallery' %}
+          <div class="gallery-field" data-gallery-field>
+            <div class="gallery-preview" data-gallery-preview></div>
+            <textarea id="f-{{ field.name }}" name="{{ field.name }}" data-gallery-textarea
+                      placeholder="One image URL per line">{{ item[field.name] or '' }}</textarea>
+            <div class="image-field-row" style="margin-top:8px;">
+              <button type="button" class="btn btn-quiet btn-sm" data-gallery-upload-trigger>
+                <i class="fa-solid fa-cloud-arrow-up"></i> Add images
+              </button>
+              <button type="button" class="btn btn-quiet btn-sm" data-media-browse-trigger data-media-browse-mode="multi">
+                <i class="fa-solid fa-images"></i> Browse library
+              </button>
+              <input type="file" hidden multiple data-gallery-upload-input accept="image/*,video/*">
+            </div>
+            <div class="help" data-gallery-status></div>
+          </div>
+          {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+
+          {% else %}
+          <input id="f-{{ field.name }}"
+                 type="{{ {'number': 'number', 'url': 'url', 'email': 'email', 'date': 'date', 'moment': 'datetime-local'}.get(field.type, 'text') }}"
+                 {% if field.type == 'decimal' %}inputmode="decimal"{% endif %}
+                 name="{{ field.name }}"
+                 value="{{ item[field.name] if item[field.name] is not none else '' }}"
+                 {% if field.name == ct.title_field %}data-slug-source{% endif %}
+                 {% if field.name == ct.slug_field %}data-slug-target{% endif %}
+                 {{ 'required' if field.required }}>
+          {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if ct.fields_in('meta') %}
+      <div class="panel">
+        <div class="panel-head"><h2>Options</h2></div>
+        {% for field in ct.fields_in('meta') %}
+        <div class="field">
+          {% if field.type == 'checkbox' %}
+          <div class="check">
+            <input type="checkbox" id="f-{{ field.name }}" name="{{ field.name }}" {{ 'checked' if item[field.name] }}>
+            <label for="f-{{ field.name }}" style="margin:0;">{{ field.label }}</label>
+          </div>
+          {% elif field.type == 'relation' %}
+          <label for="f-{{ field.name }}">{{ field.label }}</label>
+          <select id="f-{{ field.name }}" name="{{ field.name }}">
+            <option value="">None</option>
+            {% for value, name in field.choices() %}
+            <option value="{{ value }}" {{ 'selected' if item[field.name] == value }}>{{ name }}</option>
+            {% endfor %}
+          </select>
+          {% elif field.type == 'datetime' %}
+          <label for="f-{{ field.name }}">{{ field.label }}</label>
+          <input id="f-{{ field.name }}" type="datetime-local" name="{{ field.name }}"
+                 value="{{ item[field.name].strftime('%Y-%m-%dT%H:%M') if item[field.name] }}">
+          {% else %}
+          <label for="f-{{ field.name }}">{{ field.label }}</label>
+          <input id="f-{{ field.name }}" type="{{ 'number' if field.type == 'number' else 'text' }}"
+                 name="{{ field.name }}" value="{{ item[field.name] if item[field.name] is not none else '' }}">
+          {% endif %}
+          {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if ct.fields_in('seo') %}
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Search &amp; social</h2>
+          <span class="eyebrow">SEO</span>
+        </div>
+        {% for field in ct.fields_in('seo') %}
+        <div class="field">
+          {% if field.type == 'checkbox' %}
+          <div class="check">
+            <input type="checkbox" id="f-{{ field.name }}" name="{{ field.name }}" {{ 'checked' if item[field.name] }}>
+            <label for="f-{{ field.name }}" style="margin:0;">{{ field.label }}</label>
+          </div>
+          {% elif field.type == 'textarea' %}
+          <label for="f-{{ field.name }}">{{ field.label }}</label>
+          <textarea id="f-{{ field.name }}" name="{{ field.name }}" style="min-height:72px;">{{ item[field.name] or '' }}</textarea>
+          {% else %}
+          <label for="f-{{ field.name }}">{{ field.label }}</label>
+          <input id="f-{{ field.name }}" type="text" name="{{ field.name }}"
+                 value="{{ item[field.name] or '' }}">
+          {% endif %}
+          {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+        </div>
+        {% endfor %}
+
+        {% if ct.publishable %}
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-scheduled">Publish at</label>
+            <input id="f-scheduled" type="datetime-local" name="scheduled_for"
+                   value="{{ item.scheduled_for.strftime('%Y-%m-%dT%H:%M') if item.scheduled_for }}">
+            <div class="help">Set a time, then move the record to Scheduled.</div>
+          </div>
+          <div class="field">
+            <label for="f-expires">Expires at</label>
+            <input id="f-expires" type="datetime-local" name="expires_at"
+                   value="{{ item.expires_at.strftime('%Y-%m-%dT%H:%M') if item.expires_at }}">
+            <div class="help">Automatically archived after this time.</div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Rail -->
+  <aside class="rail">
+    {% if item.id and ct.publishable %}
+    <div class="panel" style="margin:0;">
+      <div class="panel-head"><h3>Workflow</h3></div>
+      <p class="help" style="margin:-8px 0 12px;">
+        Currently <strong>{{ item.status_label }}</strong>.
+      </p>
+      <form method="post" action="{{ url_for('admin.content_status', type_key=ct.key, item_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field" style="margin-bottom:12px;">
+          <select name="status" aria-label="New status">
+            {% for value in statuses.ALL %}
+            <option value="{{ value }}" {{ 'selected' if item.status == value }}>{{ statuses.LABELS[value] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button class="btn btn-quiet btn-sm" type="submit" style="width:100%;">Move to this state</button>
+      </form>
+      {% if not current_user.can_publish %}
+      <p class="help" style="margin-top:10px;">
+        Your role can request review but cannot publish.
+      </p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if item.id %}
+    <div class="panel" style="margin:0;">
+      <div class="panel-head"><h3>Revisions</h3></div>
+      {% if revisions %}
+      <div class="timeline">
+        {% for revision in revisions[:8] %}
+        <div class="timeline-row" style="grid-template-columns:1fr auto;">
+          <span>
+            <strong style="font-weight:550;">{{ revision.label or 'Saved' }}</strong>
+            <span class="when" style="display:block;">
+              {{ revision.created_at.strftime('%d %b %Y, %H:%M') }}
+              {%- if revision.author %} · {{ revision.author.username }}{% endif %}
+            </span>
+          </span>
+          <form method="post"
+                action="{{ url_for('admin.content_restore', type_key=ct.key, item_id=item.id, revision_id=revision.id) }}"
+                onsubmit="return confirm('Restore this revision? The current version is kept as a revision first.');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-quiet btn-sm" type="submit">Restore</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="help" style="margin:0;">Revisions appear here after the first save.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel" style="margin:0;">
+      <div class="panel-head"><h3>Editorial notes</h3></div>
+      {% for comment in comments %}
+      <div style="padding:9px 0; border-bottom:1px solid var(--line-soft);">
+        <div class="when" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-faint);">
+          {{ comment.author.username if comment.author }} · {{ comment.created_at.strftime('%d %b, %H:%M') }}
+        </div>
+        <div style="font-size:0.86rem;">{{ comment.body }}</div>
+      </div>
+      {% endfor %}
+      <form method="post" action="{{ url_for('admin.content_comment', type_key=ct.key, item_id=item.id) }}"
+            style="margin-top:12px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea name="body" placeholder="Leave a note for whoever picks this up…"
+                  style="min-height:70px; font-size:0.86rem;"></textarea>
+        <button class="btn btn-quiet btn-sm" type="submit" style="width:100%; margin-top:8px;">Add note</button>
+      </form>
+    </div>
+
+    <div class="panel" style="margin:0;">
+      <div class="panel-head"><h3>Danger zone</h3></div>
+      <form method="post" action="{{ url_for('admin.content_delete', type_key=ct.key, item_id=item.id) }}"
+            onsubmit="return confirm('Delete this {{ ct.label.lower() }} permanently? This cannot be undone.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-danger btn-sm" type="submit" style="width:100%;">
+          Delete this {{ ct.label.lower() }}
+        </button>
+      </form>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

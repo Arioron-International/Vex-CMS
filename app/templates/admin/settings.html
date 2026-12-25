@@ -1,0 +1,117 @@
+{% extends "admin/base.html" %}
+{% block title %}Site settings{% endblock %}
+{% block crumbs %}<span>System</span><span class="sep">/</span><strong>Site settings</strong>{% endblock %}
+
+{% macro text_field(name, label, value, help='') %}
+<div class="field">
+  <label for="s-{{ name }}">{{ label }}</label>
+  <input id="s-{{ name }}" type="text" name="{{ name }}" value="{{ value or '' }}">
+  {% if help %}<div class="help">{{ help }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro area_field(name, label, value, help='') %}
+<div class="field">
+  <label for="s-{{ name }}">{{ label }}</label>
+  <textarea id="s-{{ name }}" name="{{ name }}">{{ value or '' }}</textarea>
+  {% if help %}<div class="help">{{ help }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+  <div><h1>Site settings</h1><p>Everything here goes live as soon as you save. To change it on the page itself, use <a href="{{ url_for('admin.builder') }}" style="text-decoration:underline;">Edit site</a>.</p></div>
+  <button class="btn btn-primary" type="submit" form="settings-form">Save settings</button>
+</div>
+
+<form method="post" id="settings-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="panel">
+    <div class="panel-head"><h2>Identity</h2></div>
+    <div class="grid-2">
+      {{ text_field('site_name', 'Site name', site.site_name) }}
+      {{ text_field('tagline', 'Tagline', site.tagline) }}
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Features</h2></div>
+    <input type="hidden" name="modules_sent" value="1">
+    {% for key, spec in modules.items() %}
+    <div class="field"><label style="display:flex; gap:10px; align-items:baseline;"><input type="checkbox" name="modules" value="{{ key }}"{{ ' checked' if key in modules_on }}> <span>{{ spec[0] }}<span class="help" style="display:block;">{{ spec[1] }}</span></span></label></div>
+    {% endfor %}
+    <p class="help">Switching a feature off hides its pages and screens. Its content is kept.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Homepage</h2></div>
+    {{ text_field('hero_eyebrow', 'Hero eyebrow', site.hero_eyebrow) }}
+    {{ area_field('hero_headline', 'Hero headline', site.hero_headline, 'The first thing anyone reads. Keep it short.') }}
+    {{ area_field('hero_standfirst', 'Hero standfirst', site.hero_standfirst) }}
+    {{ area_field('ecosystem_intro', 'Companies introduction', site.ecosystem_intro) }}
+    {{ text_field('build_heading', 'Approach heading', site.build_heading) }}
+    {{ area_field('build_body', 'Approach body', site.build_body, 'One blank line between paragraphs.') }}
+    {{ text_field('about_heading', 'About heading', site.about_heading) }}
+    {{ area_field('about_body', 'About body', site.about_body, 'One blank line between paragraphs.') }}
+    {{ area_field('careers_body', 'Careers body', site.careers_body) }}
+    {{ area_field('closing_statement', 'Closing statement', site.closing_statement) }}
+    {{ area_field('footer_statement', 'Footer statement', site.footer_statement) }}
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Other sections</h2></div>
+    <div class="grid-2">
+      {{ text_field('numbers_heading', 'Figures heading', site.numbers_heading) }}
+      {{ text_field('process_heading', 'Process heading', site.process_heading) }}
+    </div>
+    {{ area_field('numbers_note', 'Figures note', site.numbers_note) }}
+    {{ area_field('process_steps', 'Process steps', site.process_steps, 'One per line as "Title|Description".') }}
+    {{ text_field('opensource_heading', 'Open source heading', site.opensource_heading) }}
+    {{ area_field('opensource_body', 'Open source body', site.opensource_body) }}
+    {{ text_field('opensource_url', 'Open source link', site.opensource_url) }}
+    {{ text_field('infrastructure_heading', 'Infrastructure heading', site.infrastructure_heading) }}
+    {{ area_field('infrastructure_body', 'Infrastructure body', site.infrastructure_body) }}
+    {{ area_field('technologies', 'Technologies', site.technologies, 'Separated by commas. Shown in the moving strip.') }}
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Contact</h2></div>
+    <div class="grid-2">
+      {{ text_field('contact_email', 'General email', site.contact_email) }}
+      {{ text_field('press_email', 'Press email', site.press_email) }}
+      {{ text_field('careers_email', 'Careers email', site.careers_email) }}
+      {{ text_field('contact_phone', 'Phone', site.contact_phone) }}
+      {{ text_field('contact_address', 'Address', site.contact_address) }}
+      {{ text_field('sales_email', 'Sales email', site.sales_email) }}
+      {{ text_field('support_email', 'Support email', site.support_email) }}
+    </div>
+    {{ area_field('office_hours', 'Office hours', site.office_hours, 'One per line as "Days|Hours".') }}
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Social</h2><span class="eyebrow">Leave blank to hide</span></div>
+    <div class="grid-2">
+      {{ text_field('social_linkedin', 'LinkedIn', site.social_linkedin) }}
+      {{ text_field('social_x', 'X', site.social_x) }}
+      {{ text_field('social_github', 'GitHub', site.social_github) }}
+      {{ text_field('social_huggingface', 'Hugging Face', site.social_huggingface) }}
+      {{ text_field('social_facebook', 'Facebook', site.social_facebook) }}
+      {{ text_field('social_discord', 'Discord', site.social_discord) }}
+    </div>
+    <p class="help">
+      A link only appears in the footer when it has a value here — so a dead account
+      is removed by clearing the field, not by editing a template.
+    </p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Search defaults</h2></div>
+    {{ area_field('default_meta_description', 'Default meta description', site.default_meta_description,
+                   'Used on any page without its own description.') }}
+    {{ text_field('default_og_image_url', 'Default social image URL', site.default_og_image_url) }}
+  </div>
+
+  <button class="btn btn-primary" type="submit">Save settings</button>
+</form>
+{% endblock %}

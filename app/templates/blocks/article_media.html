@@ -1,0 +1,4 @@
+<figure class="figure">
+  <div class="frame frame--hero" style="aspect-ratio:{{ b('ratio') }}">{{ b.rec_media(article, 'hero_image_url', alt=article.hero_caption or '', eager=true) }}</div>
+  {{ b.rec('figcaption', article, 'hero_caption', 'meta') }}
+</figure>

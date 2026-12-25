@@ -1,0 +1,13 @@
+{% import "blocks/_m.html" as m with context %}
+{% set active = request.args.get('department', '')|trim %}
+{% set rows = data.jobs|selectattr('department', 'equalto', active)|list if active else data.jobs %}
+<div class="list-head">
+  {{ b.el('h2', 'one' if rows|length == 1 else 'many', 'heading', tokens={'count': rows|length}) }}
+  {% if b.on('filters') %}
+  <div class="tag-row"{{ b.manage('jobs') }}>
+    <a class="chip{{ ' is-active' if not active }}" href="{{ url_for('public.careers') }}">{{ b.el('span', 'all_text') }}</a>
+    {% for name in data.jobs|map(attribute='department')|select|unique|sort %}<a class="chip{{ ' is-active' if active == name }}" href="{{ url_for('public.careers', department=name) }}">{{ name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+<div class="rows"{{ b.manage('jobs') }}>{% for item in rows %}{{ m.job_row(b, item, loop.index0, true) }}{% else %}{{ b.el('p', 'empty', 'empty') }}{% endfor %}</div>

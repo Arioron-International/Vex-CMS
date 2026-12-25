@@ -1,0 +1,464 @@
+{
+  "name": "Company",
+  "order": 10,
+  "description": "Home, services, team, news and careers for a business.",
+  "modules": [
+    "news",
+    "products",
+    "careers",
+    "facts"
+  ],
+  "site": {
+    "tagline": "Work you can rely on",
+    "default_meta_description": "What we do, who we are and how to reach us."
+  },
+  "theme": {
+    "light_bg": "#F7F9FB",
+    "light_sunken": "#E6ECF1",
+    "light_text": "#0E1A24",
+    "light_accent": "#0B4F7A",
+    "light_accent_text": "#FFFFFF",
+    "light_inverse": "#07131C",
+    "dark_bg": "#060D13",
+    "dark_sunken": "#0B151D",
+    "dark_raised": "#13212C",
+    "dark_text": "#E8F0F6",
+    "dark_accent": "#7CC4F2",
+    "dark_accent_text": "#04121C",
+    "label_case": "none",
+    "font_label": "Instrument Sans",
+    "size_meta": 0.86,
+    "size_display": 5.6
+  },
+  "globals": {
+    "header": {
+      "menu": [
+        {
+          "link": {
+            "label": "Services",
+            "url": "/products",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "About",
+            "url": "/about",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "News",
+            "url": "/news",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "Careers",
+            "url": "/careers",
+            "new": false
+          }
+        }
+      ],
+      "cta": {
+        "label": "Contact",
+        "url": "/contact",
+        "new": false
+      }
+    },
+    "footer": {
+      "statement": "Tell us what you need. We will tell you honestly if we can help.",
+      "columns": [
+        {
+          "heading": "Company",
+          "links": [
+            {
+              "link": {
+                "label": "About",
+                "url": "/about",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Careers",
+                "url": "/careers",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "News",
+                "url": "/news",
+                "new": false
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Help",
+          "links": [
+            {
+              "link": {
+                "label": "Contact",
+                "url": "/contact",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Privacy",
+                "url": "/privacy",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Terms",
+                "url": "/terms",
+                "new": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pages": {
+    "home": {
+      "blocks": [
+        {
+          "type": "hero",
+          "section": {},
+          "props": {
+            "eyebrow": "",
+            "heading": "Good work, done properly.",
+            "intro": "{site} helps growing businesses plan, build and look after the things they depend on.",
+            "primary": {
+              "label": "Talk to us",
+              "url": "/contact",
+              "new": false
+            },
+            "secondary": {
+              "label": "Our services",
+              "url": "/products",
+              "new": false
+            },
+            "scroll": ""
+          }
+        },
+        {
+          "type": "clients",
+          "section": {},
+          "props": {
+            "eyebrow": "Some of the people we work with"
+          }
+        },
+        {
+          "type": "products_latest",
+          "section": {},
+          "props": {
+            "eyebrow": "",
+            "heading": "What we do.",
+            "note": "Three services. Take one, or all of them together.",
+            "link": {
+              "label": "All services",
+              "url": "/products",
+              "new": false
+            },
+            "count": 3
+          }
+        },
+        {
+          "type": "text_split",
+          "section": {
+            "bg": "sunken"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "One team, start to finish.",
+            "body": "The people who plan your project are the people who build it. Nothing gets lost between departments, because there aren't any.\n\nYou always know who to call.",
+            "link": {
+              "label": "About us",
+              "url": "/about",
+              "new": false
+            }
+          }
+        },
+        {
+          "type": "metrics",
+          "section": {},
+          "props": {
+            "eyebrow": "",
+            "heading": "A few numbers.",
+            "note": ""
+          }
+        },
+        {
+          "type": "news_latest",
+          "section": {},
+          "props": {
+            "eyebrow": "",
+            "heading": "Latest news.",
+            "layout": "grid",
+            "count": 3
+          }
+        },
+        {
+          "type": "cta",
+          "section": {},
+          "props": {
+            "text": "Have something in mind?",
+            "body": "Send a few lines about it. We usually reply the same day.",
+            "primary": {
+              "label": "Contact us",
+              "url": "/contact",
+              "new": false
+            },
+            "size": "title"
+          }
+        }
+      ]
+    },
+    "products": {
+      "meta": {
+        "title": "Services"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "5"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Services",
+            "note": "What we do, and what you get."
+          }
+        },
+        {
+          "type": "products_list",
+          "section": {},
+          "props": {}
+        },
+        {
+          "type": "faq",
+          "section": {},
+          "props": {
+            "eyebrow": "",
+            "heading": "Common questions.",
+            "items": [
+              {
+                "question": "How do we start?",
+                "answer": "With a call. We ask questions, you ask questions, and we write down what we agreed."
+              },
+              {
+                "question": "Do you give fixed prices?",
+                "answer": "Yes, once the scope is clear. If it changes, we agree the new price before doing the work."
+              },
+              {
+                "question": "What happens after launch?",
+                "answer": "We stay available. Support is part of every project for the first three months."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "company": {
+      "meta": {
+        "title": "About"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "4"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "About us",
+            "note": "A small team that likes finishing things."
+          }
+        },
+        {
+          "type": "text_split",
+          "section": {
+            "pad_top": "m",
+            "pad_bottom": "m"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "How we work.",
+            "body": "We take on a few projects at a time and give each one our full attention.\n\nWe say no when we are not the right people, and we put everything in writing."
+          }
+        },
+        {
+          "type": "timeline",
+          "section": {
+            "bg": "sunken"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Our history."
+          }
+        },
+        {
+          "type": "leadership",
+          "section": {
+            "bg": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "The team."
+          }
+        }
+      ]
+    }
+  },
+  "content": {
+    "categories": [
+      {
+        "name": "Company",
+        "slug": "company",
+        "kind": "news"
+      },
+      {
+        "name": "Advice",
+        "slug": "advice",
+        "kind": "news"
+      }
+    ],
+    "people": [
+      {
+        "name": "Alex Morgan",
+        "slug": "alex-morgan",
+        "role_title": "Managing director",
+        "bio": "Looks after clients and keeps projects honest.",
+        "is_leadership": true
+      },
+      {
+        "name": "Sam Rivera",
+        "slug": "sam-rivera",
+        "role_title": "Head of projects",
+        "bio": "Plans the work, then makes sure it happens.",
+        "is_leadership": true
+      }
+    ],
+    "products": [
+      {
+        "name": "Planning",
+        "slug": "planning",
+        "tagline": "Know what you are building, and why.",
+        "summary": "A short, practical plan with costs, dates and risks written down.",
+        "features": "Clear scope|What is in, and what is not.\nReal costs|Priced before you commit.\nA timeline|Dates you can plan around.",
+        "body": "We spend one to three weeks understanding the problem, then give you a plan you could hand to anyone."
+      },
+      {
+        "name": "Delivery",
+        "slug": "delivery",
+        "tagline": "Built by the people who planned it.",
+        "summary": "We do the work in small steps, and you see every one of them.",
+        "features": "Weekly progress|See it, not a report about it.\nOne contact|Always the same person.\nNo surprises|Changes are agreed first.",
+        "body": "Work is delivered in short stages, so there is always something to look at and time to change course."
+      },
+      {
+        "name": "Support",
+        "slug": "support",
+        "tagline": "Someone to call when it matters.",
+        "summary": "Maintenance, improvements and quick answers after launch.",
+        "features": "Fast replies|Within one working day.\nRegular checks|Problems found early.\nFair terms|Leave whenever you like.",
+        "body": "Support continues for as long as it is useful to you, month by month."
+      }
+    ],
+    "news": [
+      {
+        "title": "We have a new website",
+        "slug": "new-website",
+        "standfirst": "A clearer look at what we do and how to reach us.",
+        "body": "This is an example article. Open it in the admin to change it, or delete it.\n\n## What to write about\n\nNews, finished projects and answers to questions customers keep asking all work well.",
+        "category": "company",
+        "author": "alex-morgan",
+        "is_featured": true,
+        "read_minutes": 1,
+        "days_ago": 2
+      },
+      {
+        "title": "Five questions to ask before starting a project",
+        "slug": "five-questions",
+        "standfirst": "A short checklist that saves everyone time.",
+        "body": "1. What problem does this solve?\n2. Who will use it?\n3. What happens if we do nothing?\n4. Who decides when it is finished?\n5. Who looks after it afterwards?",
+        "category": "advice",
+        "author": "sam-rivera",
+        "read_minutes": 2,
+        "days_ago": 9
+      }
+    ],
+    "jobs": [
+      {
+        "title": "Project manager",
+        "slug": "project-manager",
+        "department": "Projects",
+        "location": "Hybrid",
+        "employment_type": "Full-time",
+        "summary": "Plan and run three or four client projects at a time.",
+        "description": "This is an example role. Change it, or delete it.",
+        "responsibilities": "Plan projects with clients\nKeep the team unblocked\nSay early when something slips",
+        "requirements": "Experience running projects\nClear writing"
+      }
+    ],
+    "clients": [
+      {
+        "name": "Northfield"
+      },
+      {
+        "name": "Harbour & Co"
+      },
+      {
+        "name": "Lumen Studio"
+      },
+      {
+        "name": "Oakline"
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2019",
+        "title": "Started",
+        "description": "Two people and one client."
+      },
+      {
+        "year": "2022",
+        "title": "First office",
+        "description": "The team grew to eight."
+      },
+      {
+        "year": "2025",
+        "title": "Support team",
+        "description": "Clients asked us to stay, so we did."
+      }
+    ],
+    "metrics": [
+      {
+        "value": "60+",
+        "label": "Projects finished",
+        "context": "Since we started",
+        "group_key": "home"
+      },
+      {
+        "value": "12",
+        "label": "People",
+        "context": "In one team",
+        "group_key": "home"
+      },
+      {
+        "value": "1 day",
+        "label": "Reply time",
+        "context": "For support questions",
+        "group_key": "home"
+      }
+    ]
+  }
+}

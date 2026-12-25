@@ -1,0 +1,30 @@
+{%- import "blocks/_m.html" as m with context -%}
+{%- set own = [] -%}
+{%- if s.bg == 'custom' and css_value(s.bg_color) %}{% set _ = own.append('--bg:' ~ css_value(s.bg_color) ~ ';background:var(--bg)') %}{% endif -%}
+{%- if css_value(s.text_color) %}{% set _ = own.append('--text:' ~ css_value(s.text_color) ~ ';--text-muted:color-mix(in srgb,var(--text) 74%,transparent);--text-faint:color-mix(in srgb,var(--text) 60%,transparent);--line:color-mix(in srgb,var(--text) 18%,transparent);--line-soft:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text)') %}{% endif -%}
+{%- if s.pad_top_px is not none and s.pad_top_px != '' %}{% set _ = own.append('padding-top:' ~ (s.pad_top_px|float) ~ 'px') %}{% endif -%}
+{%- if s.pad_bottom_px is not none and s.pad_bottom_px != '' %}{% set _ = own.append('padding-bottom:' ~ (s.pad_bottom_px|float) ~ 'px') %}{% endif -%}
+{%- if s.min_height|float %}{% set _ = own.append('min-height:min(' ~ (s.min_height|float) ~ 'vh,1100px)') %}{% endif -%}
+<section class="block block--{{ block.type }} bg-{{ s.bg }} pt-{{ s.pad_top }} pb-{{ s.pad_bottom }} w-{{ s.width }}
+  {%- if s.min_height|float %} is-tall{% endif %}{% if s.line_top %} line-top{% endif %}{% if s.line_bottom %} line-bottom{% endif %}
+  {%- if s.hide_on %} hide-{{ s.hide_on }}{% endif %}{% if s.bg_image %} has-photo{% endif %}{% if block.hidden %} is-hidden-block{% endif %}{% if s.cls %} {{ s.cls }}{% endif %}"
+  {%- if s.anchor %} id="{{ s.anchor }}"{% endif %} data-b="{{ block.id }}"{% if s.animate %} data-animate="{{ s.animate }}"{% endif %}
+  {%- if cms_mode() == 'edit' %} data-type="{{ block.type }}" data-label="{{ spec.label }}"{% if spec.kids %} data-kids="down"{% endif %}{% endif %}
+  {%- if own %} style="{{ own|join(';') }}"{% endif %}>
+{% if css %}<style>{{ css }}</style>{% endif %}
+{% if s.bg_image %}
+<div class="block-photo" aria-hidden="true">
+  {% if is_video(s.bg_image) %}<video src="{{ safe_url(s.bg_image) }}" autoplay muted loop playsinline></video>
+  {% elif s.bg_image.startswith('art:') %}{{ art_value(s.bg_image) }}
+  {% else %}<img src="{{ safe_url(s.bg_image) }}" alt="">{% endif %}
+  <span style="opacity:{{ (s.bg_overlay|float) / 100 }}"></span>
+</div>
+{% endif %}
+{% if s.mesh %}<canvas class="mesh" data-mesh aria-hidden="true"></canvas>{% endif %}
+{% if s.motif != 'none' %}
+<div class="motif motif--{{ s.motif_pos }}" style="--motif:{{ s.motif_size|float }}px;opacity:{{ (s.motif_opacity|float) / 100 }}" aria-hidden="true">
+  {%- if s.motif == 'custom' %}{% if s.motif_image %}{% if s.motif_image.startswith('art:') %}{{ art_value(s.motif_image) }}{% else %}<img src="{{ safe_url(s.motif_image) }}" alt="">{% endif %}{% endif %}{% else %}{{ m.mark(s.motif) }}{% endif -%}
+</div>
+{% endif %}
+{% if s.width == 'full' or spec.full %}{{ body }}{% else %}<div class="shell">{{ body }}</div>{% endif %}
+</section>

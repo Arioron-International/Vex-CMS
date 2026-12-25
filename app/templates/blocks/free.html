@@ -1,0 +1,2 @@
+{% import "blocks/_fl.html" as f with context %}
+<div class="fl fl-stack" style="--gap:{{ b('gap')|float }}px">{% for k in b.kids() %}{{ k.show(true) }}{% endfor %}{{ f.empty(b) }}</div>

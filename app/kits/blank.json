@@ -1,0 +1,113 @@
+{
+  "name": "Blank",
+  "order": 90,
+  "description": "A home page, about and contact. Build the rest yourself.",
+  "modules": [
+    "news"
+  ],
+  "globals": {
+    "header": {
+      "menu": [
+        {
+          "link": {
+            "label": "Home",
+            "url": "/",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "About",
+            "url": "/about",
+            "new": false
+          }
+        }
+      ],
+      "cta": {
+        "label": "Contact",
+        "url": "/contact",
+        "new": false
+      }
+    },
+    "footer": {
+      "statement": "",
+      "columns": [
+        {
+          "heading": "Pages",
+          "links": [
+            {
+              "link": {
+                "label": "About",
+                "url": "/about",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Contact",
+                "url": "/contact",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Privacy",
+                "url": "/privacy",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Terms",
+                "url": "/terms",
+                "new": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pages": {
+    "home": {
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "pad_bottom": "xl"
+          },
+          "props": {
+            "size": "display",
+            "eyebrow": "",
+            "heading": "Welcome to {site}.",
+            "note": "Click this text to change it. Add sections from the panel on the left."
+          }
+        }
+      ]
+    },
+    "company": {
+      "meta": {
+        "title": "About"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "About"
+          }
+        },
+        {
+          "type": "rich_text",
+          "section": {},
+          "props": {
+            "content": "Say who you are."
+          }
+        }
+      ]
+    }
+  }
+}

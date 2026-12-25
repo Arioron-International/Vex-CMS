@@ -1,0 +1,18 @@
+services:
+  site:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      HTTPS_ONLY: ${HTTPS_ONLY:-}
+      PROXY_COUNT: ${PROXY_COUNT:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      SECRET_KEY: ${SECRET_KEY:-}
+      SETUP_CODE: ${SETUP_CODE:-}
+      TTS_ENABLED: ${TTS_ENABLED:-}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-}
+    volumes:
+      - site-data:/data
+    restart: unless-stopped
+volumes:
+  site-data:

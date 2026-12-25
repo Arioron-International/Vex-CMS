@@ -1,0 +1,261 @@
+{
+  "name": "Blog or magazine",
+  "order": 20,
+  "description": "Articles come first, with categories and an about page.",
+  "modules": [
+    "news"
+  ],
+  "site": {
+    "tagline": "Notes worth keeping"
+  },
+  "theme": {
+    "font_display": "Newsreader",
+    "font_body": "Source Serif 4",
+    "font_label": "Instrument Sans",
+    "light_bg": "#FBFAF7",
+    "light_sunken": "#EFEAE1",
+    "light_text": "#231A15",
+    "light_accent": "#A63D1E",
+    "light_accent_text": "#FFFFFF",
+    "light_inverse": "#1E1511",
+    "dark_bg": "#120D0A",
+    "dark_sunken": "#1B1410",
+    "dark_raised": "#261C17",
+    "dark_text": "#F5EEE8",
+    "dark_accent": "#E8825F",
+    "dark_accent_text": "#170C07",
+    "weight_display": 500,
+    "weight_heading": 500,
+    "label_case": "none",
+    "size_meta": 0.88,
+    "shell": 1200,
+    "size_page": 4.4,
+    "size_title": 3.2,
+    "section": 120,
+    "track_display": -0.02
+  },
+  "globals": {
+    "header": {
+      "menu": [
+        {
+          "link": {
+            "label": "Articles",
+            "url": "/news",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "About",
+            "url": "/about",
+            "new": false
+          }
+        }
+      ],
+      "cta": {
+        "label": "",
+        "url": "",
+        "new": false
+      }
+    },
+    "footer": {
+      "statement": "",
+      "columns": [
+        {
+          "heading": "Read",
+          "links": [
+            {
+              "link": {
+                "label": "All articles",
+                "url": "/news",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Search",
+                "url": "/search",
+                "new": false
+              }
+            }
+          ]
+        },
+        {
+          "heading": "More",
+          "links": [
+            {
+              "link": {
+                "label": "About",
+                "url": "/about",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Contact",
+                "url": "/contact",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Privacy",
+                "url": "/privacy",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Terms",
+                "url": "/terms",
+                "new": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pages": {
+    "home": {
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "{site}",
+            "note": "Essays, notes and the occasional strong opinion."
+          }
+        },
+        {
+          "type": "news_latest",
+          "section": {
+            "pad_top": "s"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Latest.",
+            "count": 6,
+            "link": {
+              "label": "All articles",
+              "url": "/news",
+              "new": false
+            }
+          }
+        },
+        {
+          "type": "text_split",
+          "section": {
+            "bg": "sunken"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "About this place.",
+            "body": "Say who writes here and why someone should come back.",
+            "link": {
+              "label": "Read more",
+              "url": "/about",
+              "new": false
+            }
+          }
+        }
+      ]
+    },
+    "news": {
+      "meta": {
+        "title": "Articles"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Articles"
+          }
+        },
+        {
+          "type": "news_list",
+          "section": {},
+          "props": {}
+        }
+      ]
+    },
+    "company": {
+      "meta": {
+        "title": "About"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "About"
+          }
+        },
+        {
+          "type": "rich_text",
+          "section": {},
+          "props": {
+            "content": "Introduce yourself here. A few honest paragraphs are better than a biography.\n\n## What you will find\n\nSay what you write about, and how often.\n\n## Get in touch\n\nLetters are welcome. Use the [contact page](/contact)."
+          }
+        }
+      ]
+    }
+  },
+  "content": {
+    "categories": [
+      {
+        "name": "Essays",
+        "slug": "essays",
+        "kind": "news"
+      },
+      {
+        "name": "Notes",
+        "slug": "notes",
+        "kind": "news"
+      }
+    ],
+    "news": [
+      {
+        "title": "Start with one good sentence",
+        "slug": "one-good-sentence",
+        "standfirst": "Everything after it gets easier.",
+        "hero_image_url": "art:page:4",
+        "body": "This is an example article. Open it in the admin to change it, or delete it.\n\nMost writing is hard because we begin with the whole thing in mind. Begin with one sentence that is true, and the next one usually follows.\n\n> A page is only a few good sentences in a row.\n\n## Then leave it alone\n\nCome back tomorrow and take out what you do not need.",
+        "category": "essays",
+        "is_featured": true,
+        "read_minutes": 2,
+        "days_ago": 1
+      },
+      {
+        "title": "A walk without headphones",
+        "slug": "a-walk-without-headphones",
+        "standfirst": "Forty minutes, no plan, nothing to listen to.",
+        "hero_image_url": "art:contour:7",
+        "body": "An example note. Short posts are welcome here too.",
+        "category": "notes",
+        "read_minutes": 1,
+        "days_ago": 5
+      },
+      {
+        "title": "In praise of small tools",
+        "slug": "small-tools",
+        "standfirst": "Things that do one job, and then get out of the way.",
+        "hero_image_url": "art:lattice:3",
+        "body": "An example essay about the pleasure of simple things that work.",
+        "category": "essays",
+        "read_minutes": 3,
+        "days_ago": 12
+      }
+    ]
+  }
+}

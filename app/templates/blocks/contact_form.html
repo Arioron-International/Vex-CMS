@@ -1,0 +1,30 @@
+<div class="contact">
+  <div class="routes reveal">
+    {% for i in b.each('routes') %}<div class="route">{{ i.el('span', 'title', 'eyebrow') }}{{ i.action('link', arrow='') }}</div>{% endfor %}
+    <div class="route">{{ b.el('span', 'place_label', 'eyebrow') }}{{ b.el('p', 'address', 'muted') }}{{ b.el('p', 'phone', 'muted') }}</div>
+    {% if b.each('hours') %}
+    <div class="route">{{ b.el('span', 'hours_label', 'eyebrow') }}{% for i in b.each('hours') %}<p class="hours muted">{{ i.el('span', 'days') }}{{ i.el('span', 'hours') }}</p>{% endfor %}</div>
+    {% endif %}
+  </div>
+  <form method="post" action="{{ url_for('public.contact') }}" class="form reveal" data-reveal-delay="100">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {# Honeypot: hidden from people, irresistible to bots #}
+    <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    {% for i in b.each('fields') %}
+    {% set name = field_name(i('name') or i('label')) %}{% set id = 'c-' ~ name %}{% set type = i('type') or 'text' %}
+    <div class="field{% if i.on('half') %} field--half{% endif %}{% if type == 'checkbox' %} field--check{% endif %}"{{ b.item_mark('fields', i.index) }}>
+      <label for="{{ id }}">{{ i.el('span', 'label') }}{% if i.on('required') %}<span class="req" aria-hidden="true">*</span>{% endif %}</label>
+      {% if type == 'textarea' %}<textarea id="{{ id }}" name="{{ name }}" placeholder="{{ i('placeholder') or '' }}"{% if i.on('required') %} required{% endif %}>{{ request.form.get(name, '') }}</textarea>
+      {% elif type == 'select' %}
+      <select id="{{ id }}" name="{{ name }}"{% if i.on('required') %} required{% endif %}>
+        <option value="">{{ i('placeholder') or 'Select…' }}</option>
+        {% if i.on('companies') %}{% for item in data.brands %}<option>{{ item.name }}</option>{% endfor %}{% endif %}
+        {% for line in (i('options') or '').splitlines() if line.strip() %}<option>{{ line.strip() }}</option>{% endfor %}
+      </select>
+      {% elif type == 'checkbox' %}<input id="{{ id }}" type="checkbox" name="{{ name }}" value="Yes"{% if i.on('required') %} required{% endif %}>
+      {% else %}<input id="{{ id }}" type="{{ type }}" name="{{ name }}" value="{{ request.form.get(name, '') }}" placeholder="{{ i('placeholder') or '' }}"{% if i.on('required') %} required{% endif %}{% if name in ('name', 'email') %} autocomplete="{{ name }}"{% endif %}>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="form-end"><button type="submit" class="btn btn--solid">{{ b.el('span', 'button') }}</button>{{ b.el('p', 'note', 'form-note') }}</div>
+  </form>
+</div>

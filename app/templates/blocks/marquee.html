@@ -1,0 +1,9 @@
+{% if b.each('items') %}
+<div class="marquee{% if b.on('large') %} marquee--large{% endif %}">
+  <div class="marquee-track" style="animation-duration:{{ b('seconds')|float }}s{% if b.on('reverse') %};animation-direction:reverse{% endif %}">
+    {% for pass in range(2) %}<div class="marquee-set"{% if pass %} aria-hidden="true"{% endif %}>
+      {% for i in b.each('items') %}{% if i('image') %}{{ i.media('image') }}{% else %}{{ i.el('span', 'text', 'marquee-item') }}{% endif %}{% if b('separator') %}<span class="marquee-sep">{{ b('separator') }}</span>{% endif %}{% endfor %}
+    </div>{% endfor %}
+  </div>
+</div>
+{% endif %}

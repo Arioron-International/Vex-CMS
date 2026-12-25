@@ -1,0 +1,352 @@
+{
+  "name": "Portfolio",
+  "order": 40,
+  "description": "Selected work with a page for each project.",
+  "modules": [
+    "products"
+  ],
+  "site": {
+    "tagline": "Selected work"
+  },
+  "theme": {
+    "font_display": "Bricolage Grotesque",
+    "font_body": "Instrument Sans",
+    "light_bg": "#F4F4F3",
+    "light_sunken": "#E4E4E1",
+    "light_text": "#141414",
+    "light_accent": "#141414",
+    "light_inverse": "#0D0D0D",
+    "dark_bg": "#0B0B0B",
+    "dark_sunken": "#141414",
+    "dark_raised": "#1E1E1E",
+    "label_case": "none",
+    "font_label": "Instrument Sans",
+    "size_meta": 0.88
+  },
+  "strings": {
+    "status.live": "Finished",
+    "status.beta": "In progress",
+    "status.coming_soon": "Coming soon",
+    "kind.product": "Project"
+  },
+  "globals": {
+    "header": {
+      "menu": [
+        {
+          "link": {
+            "label": "Work",
+            "url": "/products",
+            "new": false
+          }
+        },
+        {
+          "link": {
+            "label": "About",
+            "url": "/about",
+            "new": false
+          }
+        }
+      ],
+      "cta": {
+        "label": "Contact",
+        "url": "/contact",
+        "new": false
+      }
+    },
+    "footer": {
+      "statement": "",
+      "columns": [
+        {
+          "heading": "Pages",
+          "links": [
+            {
+              "link": {
+                "label": "Work",
+                "url": "/products",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "About",
+                "url": "/about",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Contact",
+                "url": "/contact",
+                "new": false
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Legal",
+          "links": [
+            {
+              "link": {
+                "label": "Privacy",
+                "url": "/privacy",
+                "new": false
+              }
+            },
+            {
+              "link": {
+                "label": "Terms",
+                "url": "/terms",
+                "new": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pages": {
+    "home": {
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "2"
+          },
+          "props": {
+            "size": "display",
+            "eyebrow": "",
+            "heading": "I design things people use.",
+            "note": "Say what you do, for whom, and whether you are free for new work.",
+            "buttons": [
+              {
+                "link": {
+                  "label": "See the work",
+                  "url": "/products",
+                  "new": false,
+                  "look": "solid"
+                }
+              },
+              {
+                "link": {
+                  "label": "Get in touch",
+                  "url": "/contact",
+                  "new": false,
+                  "look": "quiet"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "products_latest",
+          "section": {
+            "pad_top": "m"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Selected work.",
+            "count": 4,
+            "link": {
+              "label": "All work",
+              "url": "/products",
+              "new": false
+            }
+          }
+        },
+        {
+          "type": "text_split",
+          "section": {
+            "bg": "sunken"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "What I do.",
+            "body": "A short paragraph about how you work and what you are good at.",
+            "details": [
+              {
+                "title": "Identity",
+                "body": "Names, marks and systems."
+              },
+              {
+                "title": "Websites",
+                "body": "Designed and built."
+              },
+              {
+                "title": "Print",
+                "body": "Books, posters, packaging."
+              }
+            ]
+          }
+        },
+        {
+          "type": "cta",
+          "section": {},
+          "props": {
+            "text": "Got a project?",
+            "primary": {
+              "label": "Write to me",
+              "url": "/contact",
+              "new": false
+            },
+            "size": "title"
+          }
+        }
+      ]
+    },
+    "products": {
+      "meta": {
+        "title": "Work"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "Work"
+          }
+        },
+        {
+          "type": "products_list",
+          "section": {},
+          "props": {}
+        }
+      ]
+    },
+    "product_detail": {
+      "blocks": [
+        {
+          "type": "product_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "back": {
+              "label": "← Work",
+              "url": "/products",
+              "new": false
+            },
+            "open": "Visit",
+            "learn": "See more"
+          }
+        },
+        {
+          "type": "product_media",
+          "section": {},
+          "props": {
+            "drawn": true
+          }
+        },
+        {
+          "type": "product_summary",
+          "section": {},
+          "props": {}
+        },
+        {
+          "type": "record_gallery",
+          "section": {},
+          "props": {
+            "eyebrow": "Images"
+          }
+        },
+        {
+          "type": "product_features",
+          "section": {},
+          "props": {
+            "eyebrow": "Details"
+          }
+        },
+        {
+          "type": "product_body",
+          "section": {},
+          "props": {}
+        },
+        {
+          "type": "products_latest",
+          "section": {
+            "bg": "sunken"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "More work.",
+            "scope": "others",
+            "head_size": "heading",
+            "count": 2,
+            "link": {
+              "label": "",
+              "url": "",
+              "new": false
+            }
+          }
+        }
+      ]
+    },
+    "company": {
+      "meta": {
+        "title": "About"
+      },
+      "blocks": [
+        {
+          "type": "page_hero",
+          "section": {
+            "motif": "none"
+          },
+          "props": {
+            "eyebrow": "",
+            "heading": "About",
+            "note": "A few lines about you."
+          }
+        },
+        {
+          "type": "rich_text",
+          "section": {},
+          "props": {
+            "content": "Say where you are, what you have done and what you enjoy making.\n\n## Clients\n\nList a few names.\n\n## Contact\n\nThe quickest way to reach me is the [contact page](/contact)."
+          }
+        }
+      ]
+    }
+  },
+  "content": {
+    "products": [
+      {
+        "name": "Field Notes",
+        "slug": "field-notes",
+        "tagline": "Identity and book design",
+        "summary": "An example project. Replace the text and pictures with your own.",
+        "hero_image_url": "art:orbit:3",
+        "features": "Year|2025\nRole|Design, art direction\nClient|Example Press",
+        "body": "Say what the problem was, what you made and what changed."
+      },
+      {
+        "name": "Harbour",
+        "slug": "harbour",
+        "tagline": "Website for a sailing school",
+        "summary": "An example project.",
+        "hero_image_url": "art:strata:8",
+        "features": "Year|2024\nRole|Design and build",
+        "body": "Say what you made."
+      },
+      {
+        "name": "Common Room",
+        "slug": "common-room",
+        "tagline": "Signs for a public library",
+        "summary": "An example project.",
+        "hero_image_url": "art:lattice:6",
+        "features": "Year|2024\nRole|Signage",
+        "body": "Say what you made."
+      },
+      {
+        "name": "Signal",
+        "slug": "signal",
+        "tagline": "Poster series",
+        "summary": "An example project.",
+        "hero_image_url": "art:signal:2",
+        "features": "Year|2023\nRole|Design",
+        "body": "Say what you made."
+      }
+    ]
+  }
+}

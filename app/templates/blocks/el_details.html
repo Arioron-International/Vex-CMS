@@ -1,0 +1,2 @@
+{% set facts = b.details() %}
+{% if facts %}<dl class="fl-facts">{% for name, value in facts %}<div><dt{{ b.part('name', 'items') }}>{{ name }}</dt><dd{{ b.part('value', 'items') }}>{{ value }}</dd></div>{% endfor %}</dl>{% endif %}

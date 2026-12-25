@@ -1,0 +1,6 @@
+{% if product.feature_list() %}
+{{ b.el('span', 'eyebrow', 'eyebrow') }}
+<div{{ b.zone(product, 'features', 'auto-grid tiles tiles--lines') }} style="--cols:{{ b('columns') }}">
+  {% for title, text in product.feature_list() %}<div class="tile reveal" data-reveal-delay="{{ loop.index0 * 55 }}"><h3>{{ title }}</h3>{% if text %}<p>{{ text }}</p>{% endif %}</div>{% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,25 @@
+{% import "blocks/_m.html" as m with context %}
+{% if data.leadership %}
+{% if b('layout') == 'rows' %}
+<div class="rail">
+  <div class="rail-head sticky-head reveal">{{ b.el('span', 'eyebrow', 'eyebrow') }}{{ b.el('h2', 'heading', b('head_size')) }}{{ b.el('p', 'note', 'head-note') }}</div>
+  <div{{ b.manage('people') }}>
+    {% for person in data.leadership %}
+    <div class="leader-row reveal" data-reveal-delay="{{ loop.index0 * 60 }}"{{ b.manage('people', person.id) }}>
+      {{ b.rec('p', person, 'name', 'leader-name') }}{{ b.rec('p', person, 'role_title', 'meta') }}{{ b.rec('p', person, 'bio', 'leader-bio') }}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% else %}
+{{ m.head(b) }}
+<div class="people people--{{ b('layout') }}"{{ b.manage('people') }}>
+  {% for person in data.leadership %}
+  <div class="person reveal" data-reveal-delay="{{ loop.index0 * 60 }}"{{ b.manage('people', person.id) }}>
+    {% if b('layout') == 'grid' %}<div class="person-photo">{{ b.rec_media(person, 'photo_url') }}</div>{% endif %}
+    {{ b.rec('p', person, 'name', 'leader-name') }}{{ b.rec('p', person, 'role_title', 'meta') }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endif %}

@@ -1,0 +1,19 @@
+<div class="job">
+  <div>
+    {{ b.rec_markdown(job, 'description') }}
+    {% for key, field, rows in [('own', 'responsibilities', job.responsibility_list()), ('want', 'requirements', job.requirement_list())] if rows %}
+    {{ b.el('h2', key, 'subhead') }}<ul{{ b.zone(job, field, 'plain-list plain-list--large') }}>{% for item in rows %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endfor %}
+  </div>
+  <aside class="apply sticky-head">
+    {{ b.el('h2', 'apply', 'subhead') }}{{ b.el('p', 'apply_note', 'muted small') }}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field"><label for="name">{{ b.el('span', 'f_name') }}</label><input id="name" type="text" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="email">{{ b.el('span', 'f_email') }}</label><input id="email" type="email" name="email" autocomplete="email" required></div>
+      <div class="field"><label for="portfolio_url">{{ b.el('span', 'f_portfolio') }}</label><input id="portfolio_url" type="url" name="portfolio_url"></div>
+      <div class="field"><label for="message">{{ b.el('span', 'f_message') }}</label><textarea id="message" name="message"></textarea></div>
+      <button type="submit" class="btn btn--solid btn--wide">{{ b.el('span', 'button') }}</button>
+    </form>
+  </aside>
+</div>

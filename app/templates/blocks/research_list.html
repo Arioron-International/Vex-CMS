@@ -1,0 +1,26 @@
+{% import "blocks/_m.html" as m with context %}
+{% set active = request.args.get('topic', '')|trim %}
+{% set rows = data.papers|selectattr('topic', 'equalto', active)|list if active else data.papers %}
+{% set lead = (rows|selectattr('is_featured')|list + rows)[0] if rows and b.on('featured') else none %}
+{% if lead %}
+<a class="paper-feature reveal" href="{{ url_for('public.research_detail', slug=lead.slug) }}"{{ b.manage('research', lead.id) }}>
+  <div>{{ b.rec('span', lead, 'reference_code', 'meta') }}<span class="meta">{{ day(lead.published_at, 'month') }}</span></div>
+  <div>
+    {{ b.rec('h2', lead, 'title', 'lead-title', key='paper-lead-title') }}{{ b.rec('p', lead, 'abstract', 'lede', key='paper-lead-text') }}
+    <div class="tag-row">{{ b.rec('span', lead, 'topic', 'chip') if lead.topic }}{% if lead.artifact_url %}{{ b.el('span', 'artifact_text', 'chip') }}{% endif %}</div>
+    {{ m.bench(b, lead) }}
+  </div>
+</a>
+{% endif %}
+<div class="list-head">
+  {{ b.el('h2', 'heading', 'heading') }}
+  {% if b.on('filters') %}
+  <div class="tag-row"{{ b.manage('research') }}>
+    <a class="chip{{ ' is-active' if not active }}" href="{{ url_for('public.research') }}">{{ b.el('span', 'all_text') }}</a>
+    {% for topic in data.papers|map(attribute='topic')|select|unique|sort %}<a class="chip{{ ' is-active' if active == topic }}" href="{{ url_for('public.research', topic=topic) }}">{{ topic }}</a>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+<div class="rows"{{ b.manage('research') }}>
+  {% for item in rows|reject('sameas', lead) %}{{ m.paper_row(b, item, loop.index0, 200) }}{% else %}{% if not lead %}{{ b.el('p', 'empty', 'empty') }}{% endif %}{% endfor %}
+</div>

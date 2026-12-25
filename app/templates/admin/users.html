@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% block title %}Users{% endblock %}
+{% block crumbs %}<span>System</span><span class="sep">/</span><strong>Users</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Users</h1><p>Roles decide what each person can do.</p></div></div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add a user</h2></div>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="grid-2">
+      <div class="field"><label for="u-username">Username <span class="req">*</span></label><input id="u-username" type="text" name="username" required></div>
+      <div class="field"><label for="u-name">Full name</label><input id="u-name" type="text" name="full_name"></div>
+      <div class="field"><label for="u-email">Email</label><input id="u-email" type="email" name="email"></div>
+      <div class="field"><label for="u-role">Role</label>
+        <select id="u-role" name="role">
+          {% for value in roles.ALL %}<option value="{{ value }}">{{ roles.LABELS[value] }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="u-pass">Password <span class="req">*</span></label>
+        <input id="u-pass" type="password" name="password" required>
+        <div class="help">At least 10 characters. They can change it after signing in.</div></div>
+    </div>
+    <button class="btn btn-primary" type="submit">Create user</button>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>User</th><th>Role</th><th>Last sign-in</th><th style="width:250px;">Change role or access</th></tr></thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td><span class="t-title">{{ user.full_name or user.username }}</span><div class="t-sub">{{ user.username }}{% if user.email %} · {{ user.email }}{% endif %}</div></td>
+        <td>{{ user.role_label }}{% if not user.is_active %}<div class="t-sub">Disabled</div>{% endif %}{% if user.two_step_on %}<div class="t-sub">Two-step on</div>{% endif %}</td>
+        <td class="t-sub">{{ user.last_login_at.strftime('%d %b %Y, %H:%M') if user.last_login_at else 'Never' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.user_role', user_id=user.id) }}" style="display:flex; gap:7px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <select name="role" style="font-size:0.82rem;">
+              {% for value in roles.ALL %}<option value="{{ value }}" {{ 'selected' if user.role == value }}>{{ roles.LABELS[value] }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-quiet btn-sm" type="submit">Save</button>
+          </form>
+          {% if user.id != current_user.id and user.role in grantable %}
+          <form method="post" action="{{ url_for('admin.user_access', user_id=user.id) }}" style="margin-top:7px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-quiet btn-sm" type="submit" name="active" value="{{ 0 if user.is_active else 1 }}">{{ 'Disable account' if user.is_active else 'Enable account' }}</button>
+          </form>
+          {% endif %}
+          {% if user.two_step_on and user.id != current_user.id and current_user.role == roles.SUPER_ADMIN %}
+          <form method="post" action="{{ url_for('admin.user_two_step_off', user_id=user.id) }}" style="margin-top:7px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-quiet btn-sm" type="submit">Turn off two-step</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

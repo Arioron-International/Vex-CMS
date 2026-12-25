@@ -1,0 +1,9 @@
+{% import "blocks/_m.html" as m with context %}
+{{ m.head(b) }}
+<div class="auto-grid" style="--cols:{{ b('columns') }}">
+  {% for i in b.each('images') %}
+  <figure class="figure reveal" data-reveal-delay="{{ loop.index0 * 55 }}">
+    <div class="frame" style="aspect-ratio:{{ b('ratio') }}">{{ i.media('image', alt=i('caption') or '') }}</div>{{ i.el('figcaption', 'caption', 'meta') }}
+  </figure>
+  {% endfor %}
+</div>

@@ -1,0 +1,5 @@
+<nav class="pager" aria-label="More news">
+  {% for item, side in [(previous_article, 'previous'), (next_article, 'next')] %}
+  {% if item %}<a class="pager-{{ side }}" href="{{ url_for('public.news_article', slug=item.slug) }}">{{ b.el('span', side, 'meta') }}{{ b.rec('span', item, 'title', 'story-title') }}</a>{% else %}<span></span>{% endif %}
+  {% endfor %}
+</nav>

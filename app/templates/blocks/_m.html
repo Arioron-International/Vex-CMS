@@ -1,0 +1,154 @@
+{# Pieces shared by several sections. `b` is the section's own view. #}
+
+{% macro head(b, tag='h2') %}
+{%- set size = b('head_size') or 'title' -%}
+{%- set eyebrow = b.el('span', 'eyebrow', 'eyebrow') -%}
+{%- set heading = b.el(tag, 'heading', size) -%}
+{%- set note = b.el('p', 'note', 'head-note') -%}
+{%- set link = b.action('link') -%}
+{% if eyebrow or heading or note or link %}
+<header class="head reveal">
+  <div class="head-main">{{ eyebrow }}{{ heading }}</div>
+  {% if note or link %}<div class="head-side">{{ note }}{{ link }}</div>{% endif %}
+</header>
+{% endif %}
+{% endmacro %}
+
+{% macro flagship() %}{{ label('flagship', cls='chip chip--flagship') }}{% endmacro %}
+{% macro go() %}<span class="index-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>{% endmacro %}
+
+{% macro paper_row(b, paper, i, length=190) %}
+<a class="paper-row reveal" data-reveal-delay="{{ i * 60 }}" href="{{ url_for('public.research_detail', slug=paper.slug) }}"{{ b.manage('research', paper.id) }}>
+  {{ b.rec('span', paper, 'reference_code', 'meta') }}
+  <span>
+    {{ b.rec('span', paper, 'title', 'paper-title') }}
+    {{ b.rec('span', paper, 'abstract', 'paper-abstract', trunc=length) }}
+  </span>
+  <span class="meta">{{ day(paper.published_at, 'month') }}</span>
+</a>
+{% endmacro %}
+
+{% macro job_row(b, job, i, full=false) %}
+<a class="job-row reveal" data-reveal-delay="{{ i * 55 }}" href="{{ url_for('public.job_detail', slug=job.slug) }}"{{ b.manage('jobs', job.id) }}>
+  <span>
+    {{ b.rec('span', job, 'title', 'job-title') }}
+    {% if full %}{{ b.rec('span', job, 'summary', 'job-summary', trunc=90) }}{% endif %}
+  </span>
+  {{ b.rec('span', job, 'department', 'meta job-meta') }}
+  <span class="meta job-meta">{{ b.rec('span', job, 'location') }}{% if full %} · {{ b.rec('span', job, 'employment_type') }}{% endif %}</span>
+  {{ go() }}
+</a>
+{% endmacro %}
+
+{% macro story_meta(b, article, style='long') %}
+<span class="meta">{% if article.category %}{{ b.rec('span', article.category, 'name') }} · {% endif %}{{ day(article.published_at, style) }}</span>
+{% endmacro %}
+
+{% macro story_row(b, article, i, length=90) %}
+<a class="story-row reveal" href="{{ url_for('public.news_article', slug=article.slug) }}" data-reveal-delay="{{ i * 60 }}"{{ b.manage('news', article.id) }}>
+  <span>
+    {{ story_meta(b, article, 'short') }}
+    {{ b.rec('span', article, 'title', 'story-title') }}
+    {{ b.rec('span', article, 'standfirst', 'story-text', trunc=length) }}
+  </span>
+  <span class="story-row-media">{{ b.rec_media(article, 'hero_image_url', key='news-thumb') }}</span>
+</a>
+{% endmacro %}
+
+{% macro story_card(b, article, i, length=110) %}
+<a class="story-card reveal" href="{{ url_for('public.news_article', slug=article.slug) }}" data-reveal-delay="{{ i * 70 }}"{{ b.manage('news', article.id) }}>
+  <span class="story-card-media">{{ b.rec_media(article, 'hero_image_url', key='news-thumb') }}</span>
+  {{ story_meta(b, article) }}
+  {{ b.rec('span', article, 'title', 'story-title') }}
+  {{ b.rec('span', article, 'standfirst', 'story-text', trunc=length) }}
+</a>
+{% endmacro %}
+
+{% macro metrics(b, rows) %}
+<div class="metrics"{{ b.manage('metrics') }}>
+  {% for metric in rows %}
+  <div class="metric reveal" data-reveal-delay="{{ loop.index0 * 80 }}">
+    {{ b.rec('div', metric, 'value', 'metric-value', data_count=('1' if b.on('count_up') else None)) }}
+    {{ b.rec('div', metric, 'label', 'metric-label') }}
+    {{ b.rec('p', metric, 'context', 'metric-context') }}
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro facts(b, brand) %}
+{% set rows = brand.fact_list() %}
+{% if rows %}
+<dl{{ b.zone(brand, 'facts', 'facts') }}>
+  {% for name, value in rows %}<div class="fact"><dt>{{ name }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+</dl>
+{% endif %}
+{% endmacro %}
+
+{% macro bench(b, paper, title='') %}
+{% set rows = paper.benchmark_list() %}
+{% if rows %}
+<div{{ b.zone(paper, 'benchmarks', 'bench') }}>
+  <div class="bench-head">{{ title }}<span class="meta">{{ paper.reference_code }}</span></div>
+  {% for row in rows %}
+  <div class="bench-row">
+    <div class="bench-label"><span>{{ row.label }}</span>{% if row.note %}<span class="bench-note">{{ row.note }}</span>{% endif %}</div>
+    <div class="bench-track"><div class="bench-fill" style="width:{{ '%.1f'|format(row.pct) }}%;"></div></div>
+    <div class="bench-value">{{ row.value }}{% if row.max == 100 %}%{% endif %}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro toolbar(kind, item) %}
+{% set url = item.seo_canonical or request.base_url %}
+{% set title = item.title %}
+<div class="article-toolbar" data-article-toolbar data-tts-title="{{ title }}"
+     data-tts-audio-url="{{ url_for('public.tts_audio', kind=kind, content_id=item.id) }}"
+     data-l-idle="{{ words('listen') }}" data-l-loading="{{ words('listen.loading') }}" data-l-pause="{{ words('listen.pause') }}"
+     data-l-resume="{{ words('listen.resume') }}" data-l-error="{{ words('listen.error') }}">
+  {% if tts_enabled %}<button type="button" class="article-toolbar-listen" data-tts-toggle aria-pressed="false">
+    <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+    {{ label('listen', data_tts_label='') }}
+    <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>{% endif %}
+  <div class="article-toolbar-share" role="group" aria-label="{{ words('share') }}">
+    {{ label('share', cls='article-toolbar-share-label') }}
+    <button type="button" class="article-share-btn" data-share-copy data-share-url="{{ url }}" aria-label="Copy link"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+    {% for name, icon, href in [
+      ('X', 'fa-brands fa-x-twitter', 'https://twitter.com/intent/tweet?url=' ~ url|urlencode ~ '&text=' ~ title|urlencode),
+      ('LinkedIn', 'fa-brands fa-linkedin-in', 'https://www.linkedin.com/sharing/share-offsite/?url=' ~ url|urlencode),
+      ('Facebook', 'fa-brands fa-facebook-f', 'https://www.facebook.com/sharer/sharer.php?u=' ~ url|urlencode),
+      ('WhatsApp', 'fa-brands fa-whatsapp', 'https://wa.me/?text=' ~ (title ~ ' ' ~ url)|urlencode)] %}
+    <a class="article-share-btn" href="{{ href }}" target="_blank" rel="noopener" aria-label="Share on {{ name }}"><i class="{{ icon }}" aria-hidden="true"></i></a>
+    {% endfor %}
+    <a class="article-share-btn" href="mailto:?subject={{ title|urlencode }}&amp;body={{ url|urlencode }}" aria-label="Share by email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+    <button type="button" class="article-share-btn" data-share-native aria-label="More share options" hidden><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro mark(variant) %}
+<svg viewBox="0 0 300 300" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+{% if variant == '0' %}
+<circle cx="210" cy="90" r="86" opacity=".5"/><circle cx="210" cy="90" r="50" stroke-dasharray="2 6" opacity=".6"/><circle cx="210" cy="90" r="128" stroke-dasharray="1 8" opacity=".35"/>
+<g fill="currentColor" stroke="none"><circle cx="210" cy="90" r="3" opacity=".7"/><circle cx="296" cy="90" r="3" opacity=".6"/><circle cx="210" cy="4" r="3" opacity=".4"/></g><path d="M210 90H296M210 90V4" opacity=".28"/>
+{% elif variant == '1' %}
+<rect x="150" y="20" width="130" height="130" opacity=".4"/><rect x="182" y="52" width="66" height="66" opacity=".55"/><rect x="118" y="-12" width="194" height="194" stroke-dasharray="1 8" opacity=".3"/><path d="M150 150L280 20" opacity=".22"/>
+<g fill="currentColor" stroke="none"><circle cx="215" cy="85" r="3" opacity=".7"/><circle cx="280" cy="20" r="3" opacity=".4"/></g>
+{% elif variant == '2' %}
+<circle cx="230" cy="120" r="96" opacity=".45"/><path d="M134 120A96 96 0 0 1 230 24" stroke-width="1.5" opacity=".65"/><circle cx="230" cy="120" r="140" stroke-dasharray="1 7" opacity=".3"/>
+<g fill="currentColor" stroke="none"><circle cx="134" cy="120" r="3" opacity=".6"/><circle cx="230" cy="24" r="3" opacity=".6"/><circle cx="230" cy="120" r="2" opacity=".4"/></g>
+{% elif variant == '3' %}
+<path d="M120 4H300M120 38H300M120 72H300" opacity=".5"/><path d="M180 38V134" opacity=".28"/><circle cx="180" cy="134" r="60" opacity=".35"/>
+<g fill="currentColor" stroke="none"><circle cx="180" cy="38" r="4" opacity=".7"/><circle cx="256" cy="4" r="3" opacity=".5"/><circle cx="296" cy="72" r="3" opacity=".5"/></g>
+{% elif variant == '4' %}
+<circle cx="195" cy="105" r="70" opacity=".5"/><circle cx="255" cy="60" r="40" opacity=".4"/><circle cx="195" cy="105" r="110" stroke-dasharray="1 8" opacity=".25"/><path d="M195 105L255 60" opacity=".3"/>
+<g fill="currentColor" stroke="none"><circle cx="195" cy="105" r="3" opacity=".65"/><circle cx="255" cy="60" r="3" opacity=".55"/></g>
+{% else %}
+<path d="M220 10L300 60V150L220 190L160 140V50Z" opacity=".45"/><path d="M220 50L268 78V132L220 158L184 130V80Z" opacity=".55"/><path d="M220 104V10" opacity=".25"/>
+<g fill="currentColor" stroke="none"><circle cx="220" cy="104" r="3" opacity=".65"/><circle cx="220" cy="10" r="3" opacity=".4"/></g>
+{% endif %}
+</svg>
+{% endmacro %}

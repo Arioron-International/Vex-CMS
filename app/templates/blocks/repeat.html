@@ -1,0 +1,16 @@
+{% import "blocks/_fl.html" as f with context %}
+{% set list = b.records() %}
+{% if not b('source') %}{% if cms_mode() == 'edit' %}<div class="cms-empty">Choose what to list in the panel.</div>{% endif %}
+{% elif not list.rows and cms_mode() != 'edit' %}{{ b.el('p', 'empty', 'empty') }}
+{% else %}
+{% if not list.rows %}<div class="cms-empty">Nothing to list yet. This is how each one will look.</div>{% endif %}
+<div class="fl-repeat"{{ b.manage(b('source')) }} style="--gap:{{ b('gap')|float }}px;--cols:{{ b('columns')|int }}">
+  {%- for row in list.rows or [none] %}<div class="fl-stack fl-each" style="--gap:{{ b('inner_gap')|float }}px">{{ b.each_record(row, loop.index0, list.start) }}</div>{% endfor -%}
+</div>
+{% if cms_mode() == 'edit' and not b.kids() %}{{ f.empty(b) }}{% endif %}
+{% if not list.rows %}{{ b.el('p', 'empty', 'empty') }}{% endif %}
+{% if list.newer or list.older %}<nav class="fl-pages">
+  {% if list.newer %}<a class="link" rel="prev" href="{{ list.newer }}">{{ label('list.newer') }}</a>{% endif %}
+  {% if list.older %}<a class="link" rel="next" href="{{ list.older }}">{{ label('list.older') }}</a>{% endif %}
+</nav>{% endif %}
+{% endif %}

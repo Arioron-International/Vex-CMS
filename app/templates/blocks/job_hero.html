@@ -1,0 +1,9 @@
+{{ b.action('back', 'meta back-link', arrow='') }}
+<div class="page-hero"{{ b.manage('jobs', job.id) }}>
+  <div class="page-hero-main">
+    <span class="eyebrow hero-in">{{ b.rec('span', job, 'department') }}{% if job.brand %} · {{ b.rec('span', job.brand, 'name', key='job-brand') }}{% endif %}</span>
+    {{ b.rec('h1', job, 'title', 'title', key='job-headline', data_lines='') }}
+    {{ b.rec('p', job, 'summary', 'lede hero-in', key='job-lede') }}
+  </div>
+  <div class="page-hero-side hero-in"><div class="tag-row">{{ b.rec('span', job, 'location', 'chip', key='job-chip') }}{{ b.rec('span', job, 'employment_type', 'chip', key='job-chip') }}</div></div>
+</div>

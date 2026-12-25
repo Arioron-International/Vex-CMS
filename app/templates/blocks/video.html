@@ -1,0 +1,10 @@
+{{ b.el('h2', 'heading', 'heading') }}
+{% set src = embed_url(b('url')) %}
+<figure class="figure reveal">
+  <div class="frame frame--video">
+    {% if not src %}<p class="media-empty">Paste a video address in the panel.</p>
+    {% elif is_video(src) %}<video src="{{ src }}" controls playsinline></video>
+    {% else %}<iframe src="{{ src }}" loading="lazy" allowfullscreen allow="fullscreen; picture-in-picture" title="{{ b('heading') or 'Video' }}"></iframe>{% endif %}
+  </div>
+  {{ b.el('figcaption', 'caption', 'meta') }}
+</figure>

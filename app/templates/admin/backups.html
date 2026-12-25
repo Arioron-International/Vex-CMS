@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}Backups{% endblock %}
+{% block crumbs %}<span>System</span><span class="sep">/</span><strong>Backups</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Backups</h1><p>{% if last %}Last downloaded {{ last.created_at.strftime('%d %b %Y, %H:%M') }} UTC by {{ last.actor_name }}.{% else %}No backup has been downloaded yet.{% endif %}</p></div></div>
+
+<div class="panel" style="max-width:640px;">
+  <div class="panel-head"><h2>Download a backup</h2></div>
+  <p>One file with the whole site: pages, design, content, uploads, messages, accounts and visitor numbers.</p>
+  <p class="t-sub">Keep it somewhere private, away from this server. It holds people's messages, scrambled passwords and two-step sign-in keys. The server's own settings (<code>.env</code> and the secret key) are not in it.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-primary" type="submit">Download backup</button>
+  </form>
+</div>
+
+<div class="panel" style="max-width:640px;">
+  <div class="panel-head"><h2>Restore a backup</h2></div>
+  <p>This is done on the server, so that a stolen password is not enough to replace the site. Everything now on the site is replaced.</p>
+  <p><code>python manage.py restore my-backup.zip</code></p>
+  <p class="t-sub">Then restart the site. The README has the steps for Docker.</p>
+</div>
+{% endblock %}

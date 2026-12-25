@@ -1,0 +1,28 @@
+{% import "blocks/_m.html" as m with context %}
+{% set rows = data.scoped(data.brands, b('scope'), {'brand': brand}) if b('scope') == 'others' else data.brands %}
+{{ m.head(b) }}
+<div class="index{% if b.on('preview') %} index--preview{% endif %}{% if b.on('compact') %} index--compact{% endif %}" data-index>
+  <div class="index-list"{{ b.manage('brands') }}>
+    {% for item in rows %}
+    <a class="index-row reveal" data-reveal-delay="{{ loop.index0 * 60 }}" href="{{ url_for('public.brand_detail', slug=item.slug) }}"{{ b.manage('brands', item.id) }}>
+      {% if b('marker') == 'logo' and item.logo_url %}<span class="index-num">{{ b.rec_media(item, 'logo_url', 'entity-logo', auto=false) }}</span>
+      {% elif b('marker') == 'logo' %}{{ b.rec('span', item, 'code', 'index-num') }}
+      {% elif b('marker') == 'number' %}<span class="index-num">{{ '%02d'|format(loop.index) }}</span>
+      {% else %}<span></span>{% endif %}
+      <span class="index-text"><span class="index-name">{{ b.rec('span', item, 'name', key='brand-name') }}{{ m.flagship() if item.is_flagship and b('marker') == 'logo' }}</span>
+      {{ b.rec('span', item, 'descriptor', 'index-desc') }}</span>
+      {{ m.go() }}
+    </a>
+    {% endfor %}
+  </div>
+  {% if b.on('preview') %}
+  <div class="index-stage">
+    {% for item in rows %}
+    <div class="index-plate{% if loop.first %} is-on{% endif %}">
+      {{ b.rec_media(item, 'preview_image_url' if item.preview_image_url or not item.hero_image_url else 'hero_image_url', seed=brand_art(item), key='brand-plate') }}
+      <span class="index-plate-code">{{ item.code }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

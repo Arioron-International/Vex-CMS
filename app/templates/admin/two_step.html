@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block title %}Two-step sign-in{% endblock %}
+{% block crumbs %}<a href="{{ url_for('admin.account') }}">My account</a><span class="sep">/</span><strong>Two-step sign-in</strong>{% endblock %}
+{% block content %}
+{% macro proof(code_label) %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="t-pass">Your password</label><input id="t-pass" type="password" name="password" required autocomplete="current-password"></div>
+    <div class="field"><label for="t-code">{{ code_label }}</label><input id="t-code" type="text" name="code" required autocomplete="one-time-code" spellcheck="false" autocapitalize="off"></div>
+{% endmacro %}
+<div class="page-head"><div><h1>Two-step sign-in</h1><p>A password alone is not enough: signing in also needs a code from your phone.</p></div></div>
+
+{% if codes %}
+<div class="panel" style="max-width:460px;">
+  <div class="panel-head"><h2>Save your recovery codes</h2></div>
+  <p>If you lose your phone, use one of these instead of the code. Each works once.</p>
+  <pre style="font-family:var(--font-mono); line-height:1.9; margin:0 0 16px;">{{ codes | join('\n') }}</pre>
+  <p class="t-sub">They are not shown again. Keep them somewhere other than your phone. Any older recovery codes no longer work.</p>
+  <a class="btn btn-primary" href="{{ url_for('admin.account') }}">I have saved them</a>
+</div>
+{% elif picture %}
+<div class="panel" style="max-width:460px;">
+  <div class="panel-head"><h2>Turn it on</h2></div>
+  <p>Scan this with an authenticator app, such as Google Authenticator, Aegis or 1Password.</p>
+  <div style="background:#fff; border-radius:12px; padding:6px; width:max-content; max-width:100%; margin-bottom:14px;" role="img" aria-label="QR code for your authenticator app">{{ picture }}</div>
+  <p class="t-sub">Cannot scan it? Type this key into the app:<br><code>{{ secret }}</code></p>
+  <form method="post">
+    {{ proof("The six-digit code it shows") }}
+    <button class="btn btn-primary" type="submit">Turn on</button>
+  </form>
+</div>
+{% else %}
+<div class="panel" style="max-width:460px;">
+  <div class="panel-head"><h2>It is on</h2></div>
+  <p>You have {{ left }} recovery code{{ '' if left == 1 else 's' }} left. Making new ones replaces them.</p>
+  <form method="post">
+    {{ proof("A code from your app, or a recovery code") }}
+    <button class="btn btn-primary" type="submit" name="action" value="codes">Make new recovery codes</button>
+    <button class="btn btn-quiet" type="submit" name="action" value="off">Turn off</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

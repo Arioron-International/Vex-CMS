@@ -1,0 +1,6 @@
+<figure class="figure reveal">
+  {% if b('href') %}<a href="{{ safe_url(b('href')) }}">{% endif %}
+  <div class="frame" style="aspect-ratio:{{ b('ratio') }}">{{ b.media('image', alt=b('alt')) }}</div>
+  {% if b('href') %}</a>{% endif %}
+  {{ b.el('figcaption', 'caption', 'meta') }}
+</figure>

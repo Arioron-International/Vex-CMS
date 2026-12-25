@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block title %}My account{% endblock %}
+{% block crumbs %}<span>System</span><span class="sep">/</span><strong>My account</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My account</h1><p>Signed in as {{ current_user.username }} · {{ current_user.role_label }}</p></div></div>
+<div class="panel" style="max-width:460px;">
+  <div class="panel-head"><h2>Change password</h2></div>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="p-current">Current password</label><input id="p-current" type="password" name="current_password" required></div>
+    <div class="field"><label for="p-new">New password</label><input id="p-new" type="password" name="new_password" required>
+      <div class="help">At least 10 characters.</div></div>
+    <div class="field"><label for="p-confirm">Confirm new password</label><input id="p-confirm" type="password" name="confirm_password" required></div>
+    <button class="btn btn-primary" type="submit">Update password</button>
+  </form>
+</div>
+<div class="panel" style="max-width:460px;">
+  <div class="panel-head"><h2>Two-step sign-in</h2></div>
+  <p>{{ 'On. Signing in needs your password and a code from your phone.' if current_user.two_step_on else 'Off. Turn it on so that a stolen password is not enough to get in.' }}</p>
+  <a class="btn btn-quiet" href="{{ url_for('admin.two_step_settings') }}">{{ 'Manage' if current_user.two_step_on else 'Set up' }}</a>
+</div>
+<div class="panel" style="max-width:460px;">
+  <div class="panel-head"><h2>Other devices</h2></div>
+  <p>Sign out everywhere except here, for example after losing a phone or using a shared computer. Changing your password or turning on two-step sign-in does this too.</p>
+  <form method="post" action="{{ url_for('admin.sign_out_others') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-quiet" type="submit">Sign out other devices</button>
+  </form>
+</div>
+{% endblock %}

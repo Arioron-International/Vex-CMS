@@ -1,0 +1,20 @@
+<div class="search-box">
+  {{ b.el('span', 'eyebrow', 'eyebrow') }}
+  <form method="get" action="{{ url_for('public.search') }}">
+    <label for="q" class="sr-only">{{ b('placeholder') }}</label>
+    <input id="q" type="search" name="q" value="{{ term or '' }}" placeholder="{{ b('placeholder') }}"{{ b.input_mark('placeholder') }}{% if not cms_mode() %} autofocus{% endif %}>
+  </form>
+</div>
+{% if term %}
+{% set tokens = {'term': term, 'count': results|length} %}
+{{ b.el('p', 'one' if results|length == 1 else 'many', 'meta', tokens=tokens) }}
+<div class="rows">
+  {% for result in results %}
+  <a class="paper-row reveal" data-reveal-delay="{{ loop.index0 * 50 }}" href="{{ result.url }}">
+    <span class="meta">{{ result.kind }}</span>
+    <span><span class="paper-title">{{ result.title }}</span>{% if result.summary %}<span class="paper-abstract">{{ result.summary|truncate(180) }}</span>{% endif %}</span>
+    <span class="meta">{{ day(result.date, 'month') }}</span>
+  </a>
+  {% else %}<div class="empty">{{ b.el('p', 'none', 'subheading', tokens=tokens) }}{{ b.el('p', 'none_help', 'muted') }}</div>{% endfor %}
+</div>
+{% else %}{{ b.el('p', 'intro', 'lede') }}{% endif %}

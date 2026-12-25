@@ -1,0 +1,13 @@
+{% if data.milestones %}
+<div class="rail">
+  <div class="rail-head sticky-head reveal">{{ b.el('span', 'eyebrow', 'eyebrow') }}{{ b.el('h2', 'heading', b('head_size')) }}{{ b.el('p', 'note', 'head-note') }}</div>
+  <ol class="timeline"{{ b.manage('milestones') }}>
+    {% for item in data.milestones %}
+    <li class="timeline-item reveal" data-reveal-delay="{{ loop.index0 * 60 }}">
+      {{ b.rec('span', item, 'year', 'timeline-year') }}<span class="timeline-dot" aria-hidden="true"></span>
+      <div class="timeline-body">{{ b.rec('h3', item, 'title') }}{{ b.rec('p', item, 'description') }}</div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endif %}

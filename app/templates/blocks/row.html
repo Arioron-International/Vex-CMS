@@ -1,0 +1,2 @@
+{% set kids = b.kids() %}
+<div class="fl-row fl-v--{{ b('place') }} fl-tablet--{{ b('tablet') }} fl-phone--{{ b('phone') }}{% if b.on('flip') %} is-flipped{% endif %}" style="--gap:{{ b('gap')|float }}px;--cols:{% for k in kids %} minmax(0,{{ [k('share')|float, 0.1]|max }}fr){% else %} 1fr{% endfor %}">{% for k in kids %}{{ k.show() }}{% endfor %}</div>

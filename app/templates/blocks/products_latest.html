@@ -1,0 +1,23 @@
+{% import "blocks/_m.html" as m with context %}
+{% set rows = data.scoped(data.products, b('scope'), {'brand': brand, 'product': product})[:b('count')|int] %}
+{% if rows %}
+{{ m.head(b) }}
+{% if b('layout') == 'index' %}
+<div class="index-list index--compact"{{ b.manage('products') }}>
+  {% for item in rows %}
+  <a class="index-row reveal" href="{{ url_for('public.product_detail', slug=item.slug) }}">
+    <span class="index-num">{{ '%02d'|format(loop.index) }}</span>
+    <span class="index-text"><span class="index-name">{{ b.rec('span', item, 'name') }}</span>{{ b.rec('span', item, 'tagline', 'index-desc') }}</span>{{ m.go() }}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="auto-grid tiles tiles--lines" style="--cols:2"{{ b.manage('products') }}>
+  {% for item in rows %}
+  <a class="tile reveal" data-reveal-delay="{{ loop.index0 * 60 }}" href="{{ url_for('public.product_detail', slug=item.slug) }}"{{ b.manage('products', item.id) }}>
+    <span class="tile-line">{{ b.rec('h3', item, 'name') }}{{ label('status.' ~ item.status, cls='chip') }}</span>{{ b.rec('p', item, 'tagline') }}
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endif %}

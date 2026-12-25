@@ -1,0 +1,17 @@
+<div class="split split--{{ b('side') }}{% if b.each('details') %} split--three{% endif %}{% if b('image') %} split--media{% endif %}">
+  <div class="split-head reveal">
+    {{ b.el('span', 'eyebrow', 'eyebrow') }}
+    {{ b.el('h2', 'heading', b('head_size')) }}
+    {{ b.action('button', 'btn btn--quiet') }}
+  </div>
+  <div class="split-body reveal" data-reveal-delay="90">
+    {{ b.paras('body', 'prose prose--large' if b.on('large') else 'prose') }}
+    {{ b.action('link') }}
+  </div>
+  {% if b.each('details') %}
+  <div class="detail-rows reveal" data-reveal-delay="160">
+    {% for i in b.each('details') %}<div class="detail-row">{{ i.el('h3', 'title') }}{{ i.el('p', 'body') }}</div>{% endfor %}
+  </div>
+  {% endif %}
+  {% if b('image') %}<div class="split-media reveal">{{ b.media('image') }}</div>{% endif %}
+</div>

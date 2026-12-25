@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% set name = row.plural if row.id else 'New type' %}
+{% set icons = ['shapes','calendar-days','utensils','house','car','book','music','film','camera','palette','trophy','graduation-cap','heart','leaf','paw','plane','map-location-dot','store','tag','gift','wrench','gamepad','podcast','star','circle-question','file-lines','users','building'] %}
+{% block title %}{{ name }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('admin.kinds') }}">Content types</a><span class="sep">/</span><strong>{{ name }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ name }}</h1><p>{% if row.id %}{{ count }} {{ 'entry' if count == 1 else 'entries' }}.{% else %}Say what one is called, then add the fields each one should have.{% endif %}</p></div>
+  <div class="btn-row">
+    {% if row.id %}<a class="btn btn-quiet" href="{{ url_for('admin.content_list', type_key=row.key) }}"><i class="fa-solid fa-list"></i> Entries</a>
+    {% if row.has_pages %}<a class="btn btn-quiet" href="{{ url_for('admin.builder', url='/' ~ row.address) }}"><i class="fa-solid fa-wand-magic-sparkles"></i> Design its pages</a>{% endif %}{% endif %}
+    <button class="btn btn-primary" type="submit" form="kind-form">Save</button>
+  </div>
+</div>
+
+{% if not row.id and request.method == 'GET' %}
+<div class="chips" style="margin-bottom:18px;">
+  {% for key, starter in starters.items() %}<a class="chip {{ 'is-active' if request.args.get('start', 'blank') == key }}" href="{{ url_for('admin.kind_new', start=key) }}">{{ starter[0] }}</a>{% endfor %}
+</div>
+{% endif %}
+
+<form method="post" id="kind-form" data-kind-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="fields" data-kind-fields>
+  <div class="panel">
+    <div class="panel-head"><h2>Name and address</h2></div>
+    <div class="grid-2">
+      <div class="field"><label for="k-label">One is called <span class="req">*</span></label><input id="k-label" name="label" type="text" maxlength="80" required value="{{ row.label or '' }}" placeholder="Event"></div>
+      <div class="field"><label for="k-plural">Several are called <span class="req">*</span></label><input id="k-plural" name="plural" type="text" maxlength="80" required value="{{ row.plural or '' }}" placeholder="Events"></div>
+      <div class="field"><label for="k-address">Web address</label><input id="k-address" name="address" type="text" maxlength="120" value="{{ row.address or '' }}" placeholder="events">
+        <div class="help">{% if row.id %}If you change it, old links are sent to the new address.{% else %}Made from the name if you leave it empty.{% endif %}</div></div>
+      <div class="field"><label for="k-order">Usual order</label><select id="k-order" name="order_by">{% for value, text in orders %}<option value="{{ value }}" {{ 'selected' if row.order_by == value }}>{{ text }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="field"><label for="k-description">Description</label><input id="k-description" name="description" type="text" maxlength="300" value="{{ row.description or '' }}"></div>
+    <div class="field"><span class="label">Icon</span>
+      <div class="kind-icons">{% set current = row.icon or 'fa-solid fa-shapes' %}
+        {% for icon in icons %}<label title="{{ icon|replace('-', ' ') }}"><input type="radio" name="icon" value="fa-solid fa-{{ icon }}" {{ 'checked' if current == 'fa-solid fa-' ~ icon }}><i class="fa-solid fa-{{ icon }}"></i></label>{% endfor %}</div></div>
+    <div class="field" style="margin:0;"><div class="check"><input type="checkbox" id="k-pages" name="has_pages" {{ 'checked' if row.has_pages }}><label for="k-pages" style="margin:0;">Has its own pages: a list, and one for each entry</label></div>
+    <div class="help">Without pages, entries can still be shown anywhere with a “List of content”.</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Fields</h2></div>
+    <p class="help" style="margin:-6px 0 14px;">Every entry already has a title, an address, a publication date and search settings.</p>
+    <div data-kind-rows></div>
+    <button type="button" class="btn btn-quiet" data-kind-add><i class="fa-solid fa-plus"></i> Add a field</button>
+  </div>
+</form>
+
+{% if row.id %}
+<div class="panel" style="max-width:640px;">
+  <div class="panel-head"><h2>Delete this type</h2></div>
+  {% if count %}<p class="help" style="margin:0;">It still has {{ count }} {{ 'entry' if count == 1 else 'entries' }}. Delete {{ 'it' if count == 1 else 'them' }} first.</p>
+  {% else %}<form method="post" action="{{ url_for('admin.kind_delete', key=row.key) }}" onsubmit="return confirm('Delete this type and the design of its pages? This cannot be undone.');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger btn-sm" type="submit">Delete {{ row.plural|lower }}</button></form>{% endif %}
+</div>
+{% endif %}
+<script type="application/json" id="kind-data">{{ {'fields': row.fields or [], 'kinds': kinds, 'targets': targets, 'words': words, 'used': count > 0}|tojson }}</script>
+{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/admin-kinds.js') }}" defer></script>{% endblock %}

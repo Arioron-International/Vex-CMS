@@ -1,0 +1,12 @@
+{% import "blocks/_m.html" as m with context %}
+{{ m.head(b) }}
+<div class="auto-grid tiles tiles--{{ b('look') }}" style="--cols:{{ b('columns') }}">
+  {% for i in b.each('items') %}
+  <div class="tile reveal" data-reveal-delay="{{ loop.index0 * 55 }}">
+    {% if i('image') %}<div class="tile-media">{{ i.media('image') }}</div>{% endif %}
+    {% if b('look') == 'numbers' %}<span class="meta">{{ '%02d'|format(loop.index) }}</span>{% endif %}
+    {% if i('icon') %}{{ i.icon('icon') }}{% endif %}
+    {{ i.el('h3', 'title') }}{{ i.el('p', 'body') }}{{ i.action('link') }}
+  </div>
+  {% endfor %}
+</div>

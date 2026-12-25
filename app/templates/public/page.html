@@ -1,0 +1,76 @@
+{%- set theme = theme_values() -%}
+{%- set og = page.og_image or theme.og_image or site.default_og_image_url -%}
+{%- if og.startswith('art:') %}{% set og = '' %}{% elif og.startswith('/') %}{% set og = request.url_root.rstrip('/') ~ og %}{% endif -%}
+<!doctype html>
+<html lang="en"{% if theme.mode in ('light', 'dark') %} data-theme="{{ theme.mode }}"{% endif %}{% if not theme.animate or cms_mode() == 'edit' %} data-still{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="robots" content="{{ 'noindex' if cms_mode() else page.robots }}">
+<meta property="og:site_name" content="{{ site.site_name }}">
+<meta property="og:type" content="{{ page.og_type }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ request.base_url }}">
+<meta property="og:image" content="{{ og }}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ og }}">
+<link rel="icon" href="{{ safe_url(theme.favicon) or url_for('static', filename='img/favicon.ico') }}">
+<link rel="canonical" href="{{ page.canonical or request.base_url }}">
+{% include "public/_jsonld.html" %}
+<script>
+/* Apply the stored theme before first paint to avoid a flash. */
+(function (d) {
+  d.classList.add("js");
+  try {
+    var stored = localStorage.getItem("vex-theme");
+    if (stored === "light" || stored === "dark") d.setAttribute("data-theme", stored);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% for href in fonts_href(theme, extra_fonts()) %}<link rel="stylesheet" href="{{ href }}">
+{% endfor -%}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+<style id="theme-css">{{ theme_css(theme) }}</style>
+{# Not in the editor: a page transition inside a frame crashes Chrome. -#}
+{% if theme.page_transitions and cms_mode() != 'edit' %}<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+{% endif -%}
+{% if theme.css %}<style id="custom-css">{{ style_block(theme.css)|safe }}</style>{% endif %}
+{% if theme.head_html and not cms_mode() %}{{ theme.head_html|safe }}{% endif %}
+{% if cms_mode() == 'edit' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/builder-frame.css') }}">{% endif %}
+</head>
+<body class="page page--{{ page.key }}{% if cms_mode() == 'edit' %} cms-edit{% endif %}">
+<a class="skip-link" href="#main">{{ words('skip') }}</a>
+{% if theme.progress and page.key in ('news_article', 'research_detail') %}<div class="progress" data-progress aria-hidden="true"></div>{% endif %}
+{{ global_block('header') }}
+<main id="main">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}<div class="flash-wrap" role="status">{% for category, message in messages %}<div class="flash{{ ' flash--error' if category == 'error' }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+{{ body }}
+</main>
+{{ global_block('footer') }}
+{{ global_block('cookies') }}
+<script src="{{ url_for('static', filename='js/mesh.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+{% if page.key in ('news_article', 'research_detail') %}<script src="{{ url_for('static', filename='js/article.js') }}" defer></script>{% endif %}
+{% if theme.body_html and not cms_mode() %}{{ theme.body_html|safe }}{% endif %}
+{% if not cms_mode() and current_user and current_user.is_authenticated and current_user.can_publish %}
+<a class="edit-this" href="{{ url_for('admin.builder', url=request.path) }}">Edit this page</a>
+{% endif %}
+{% if cms_mode() == 'edit' %}
+<script type="application/json" id="cms-registry">{{ cms_registry()|tojson }}</script>
+<script type="application/json" id="cms-page">{{ cms_page()|tojson }}</script>
+<script src="{{ url_for('static', filename='js/builder-frame.js') }}" defer></script>
+{% endif %}
+</body>
+</html>

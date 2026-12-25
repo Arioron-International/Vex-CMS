@@ -1,0 +1,195 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block crumbs %}<strong>Dashboard</strong>{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Good to see you, {{ (current_user.full_name or current_user.username).split()[0] }}.</h1>
+    <p>What needs attention across the platform right now.</p>
+  </div>
+  <div class="btn-row">
+    {% if current_user.can_publish %}
+    <a class="btn btn-primary" href="{{ url_for('admin.builder') }}">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> Edit site
+    </a>
+    {% endif %}
+    <a class="btn btn-quiet" href="{{ url_for('admin.content_new', type_key='news') }}">
+      <i class="fa-solid fa-plus"></i> New article
+    </a>
+    <a class="btn btn-quiet" href="{{ url_for('admin.content_new', type_key='research') }}">
+      <i class="fa-solid fa-plus"></i> New research
+    </a>
+  </div>
+</div>
+
+<div class="tiles">
+  <div class="tile">
+    <div class="n">{{ pageviews_30d }}</div>
+    <div class="l">Pageviews · 30d</div>
+  </div>
+  <div class="tile">
+    <div class="n">{{ visitors_30d }}</div>
+    <div class="l">Visitors · 30d</div>
+  </div>
+  <div class="tile">
+    <div class="n">{{ unread_messages }}</div>
+    <div class="l">Unread messages</div>
+  </div>
+  <div class="tile">
+    <div class="n">{{ new_applications }}</div>
+    <div class="l">New applications</div>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px; align-items:start;">
+  <div>
+    <!-- Needs a decision -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Awaiting review</h2>
+        <span class="eyebrow">{{ awaiting_review|length }} item{{ '' if awaiting_review|length == 1 else 's' }}</span>
+      </div>
+      {% if awaiting_review %}
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            {% for ct, item in awaiting_review %}
+            <tr>
+              <td>
+                <a class="t-title" href="{{ url_for('admin.content_edit', type_key=ct.key, item_id=item.id) }}">
+                  {{ ct.display_name(item) }}
+                </a>
+                <div class="t-sub">{{ ct.label }}</div>
+              </td>
+              <td style="width:150px;"><span class="status status-{{ item.status }}">{{ item.status_label }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">
+        Nothing is waiting on a reviewer.
+      </p>
+      {% endif %}
+    </div>
+
+    <!-- Drafts -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Drafts in progress</h2>
+      </div>
+      {% if drafts %}
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            {% for ct, item in drafts %}
+            <tr>
+              <td>
+                <a class="t-title" href="{{ url_for('admin.content_edit', type_key=ct.key, item_id=item.id) }}">
+                  {{ ct.display_name(item) }}
+                </a>
+                <div class="t-sub">{{ ct.label }} · updated {{ item.updated_at.strftime('%d %b, %H:%M') if item.updated_at }}</div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">No drafts open.</p>
+      {% endif %}
+    </div>
+
+    <!-- Scheduled -->
+    {% if scheduled %}
+    <div class="panel">
+      <div class="panel-head"><h2>Scheduled to publish</h2></div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            {% for ct, item in scheduled %}
+            <tr>
+              <td>
+                <a class="t-title" href="{{ url_for('admin.content_edit', type_key=ct.key, item_id=item.id) }}">
+                  {{ ct.display_name(item) }}
+                </a>
+                <div class="t-sub">{{ ct.label }}</div>
+              </td>
+              <td class="num">{{ item.scheduled_for.strftime('%d %b %Y, %H:%M') if item.scheduled_for }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div>
+    <!-- Site health -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Site health</h2>
+        <a class="eyebrow" href="{{ url_for('admin.health') }}">All checks →</a>
+      </div>
+      {% if health %}
+        {% for issue in health[:3] %}
+        <div class="issue level-{{ issue.level }}">
+          <h3>{{ issue.title }}</h3>
+          <p>{{ issue.fix }}</p>
+        </div>
+        {% endfor %}
+      {% else %}
+      <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">No warnings. Everything checks out.</p>
+      {% endif %}
+    </div>
+
+    <!-- Most read -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Most read · 30d</h2>
+        <a class="eyebrow" href="{{ url_for('admin.analytics') }}">Analytics →</a>
+      </div>
+      {% if top_content %}
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            {% for path, views in top_content %}
+            <tr><td>{{ path }}</td><td class="num">{{ views }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">No traffic recorded yet.</p>
+      {% endif %}
+    </div>
+
+    <!-- Activity -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Recent activity</h2>
+        <a class="eyebrow" href="{{ url_for('admin.audit') }}">Audit log →</a>
+      </div>
+      {% if recent_activity %}
+      <div class="timeline">
+        {% for entry in recent_activity %}
+        <div class="timeline-row">
+          <span class="when">{{ entry.created_at.strftime('%d %b %H:%M') }}</span>
+          <span>
+            <strong>{{ entry.actor_name }}</strong>
+            {{ entry.action.replace('_', ' ') }}
+            {% if entry.summary %}<span class="t-sub">— {{ entry.summary }}</span>{% endif %}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p style="color:var(--text-muted); margin:0; font-size:0.88rem;">No activity recorded yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

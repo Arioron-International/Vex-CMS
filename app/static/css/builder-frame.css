@@ -1,0 +1,29 @@
+/* Added to the site only while it is open in the editor. */
+.cms-edit [data-cms], .cms-edit [data-manage] { cursor: pointer; }
+.cms-edit [data-cms]:hover { outline: 1px dashed #5b8cff; outline-offset: 3px; }
+.cms-edit [data-cms].cms-on { outline: 2px solid #5b8cff; outline-offset: 3px; }
+.cms-edit [data-cms][contenteditable="true"] { cursor: text; user-select: text; -webkit-user-select: text; }
+.cms-edit [data-cms][data-ph]:empty::before { content: "+ " attr(data-ph); opacity: 0.38; font-weight: 400; font-style: normal; }
+.cms-edit [data-cms][data-kind="link"] > span:first-child:empty::before { content: "+ Link"; opacity: 0.38; }
+.cms-edit .block.cms-sel::after { content: ""; position: absolute; inset: 0; border: 2px solid #5b8cff; pointer-events: none; z-index: 30; }
+.cms-edit .is-hidden-block { opacity: 0.32; }
+.cms-edit .cms-empty { padding: 32px var(--gutter); opacity: 0.5; font-size: 14px; }
+.cms-edit .hide-mobile, .cms-edit .hide-desktop { display: block; }
+.cms-edit .cookie-banner { display: none; } .cms-edit.cms-cookies .cookie-banner { display: block; }
+.cms-edit .marquee-track, .cms-edit .dgm-pulse { animation-play-state: paused; }
+.cms-edit .index-plate, .cms-edit .art-frame svg, .cms-edit .art { pointer-events: none; } .cms-edit .index-plate.is-on { pointer-events: auto; }
+.cms-edit .sheet-node { pointer-events: none; }
+.cms-edit .media-empty { min-width: 60px; }
+.cms-bar { position: absolute; z-index: 2147483000; display: flex; align-items: center; background: #151518; color: #f1f1f4; border-radius: 8px; padding: 3px; font: 500 12px/1 system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+.cms-bar button { height: 27px; min-width: 27px; padding: 0 7px; border: 0; background: none; color: inherit; border-radius: 5px; cursor: pointer; font: inherit; } .cms-bar button:hover { background: #33333a; } .cms-bar b { padding: 0 9px; font-weight: 500; }
+.cms-add { position: absolute; z-index: 2147482000; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: #5b8cff; color: #fff; border: 0; font: 400 21px/28px system-ui; cursor: pointer; padding: 0; }
+.cms-add:hover { transform: translate(-50%, -50%) scale(1.15); }
+/* Free layouts: faint edges, so empty space can be seen and dropped into. */
+.cms-edit .fl-item--column, .cms-edit .fl-item--group { outline: 1px dashed transparent; } .cms-edit .fl:hover .fl-item--column, .cms-edit .fl:hover .fl-item--group { outline-color: rgba(91, 140, 255, 0.4); }
+.cms-edit .fl-item.cms-sel { outline: 2px solid #5b8cff; outline-offset: 2px; } .cms-edit .fl-item.cms-sel .cms-on { outline: 0; }
+.cms-edit .fl-cover, .cms-edit .fl-embed { pointer-events: none; }
+.cms-edit .fl .cms-empty { padding: 14px 0; }
+.cms-into { width: 100%; min-height: 84px; border: 1px dashed currentColor; border-radius: 8px; background: none; color: inherit; opacity: 0.45; font: 500 13px/1 system-ui, sans-serif; cursor: pointer; } .cms-into:hover { opacity: 0.8; }
+.cms-bar .cms-grip { height: 27px; padding: 0 3px 0 8px; display: grid; place-items: center; cursor: grab; opacity: 0.6; }
+.cms-drop { position: absolute; z-index: 2147483001; background: #5b8cff; border-radius: 2px; pointer-events: none; }
+.cms-drop.is-inside { background: rgba(91, 140, 255, 0.16); outline: 2px solid #5b8cff; }

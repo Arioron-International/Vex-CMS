@@ -1,0 +1,6 @@
+{% if record.gallery_list() %}
+{{ b.el('span', 'eyebrow', 'eyebrow') }}
+<div{{ b.zone(record, 'gallery', 'auto-grid', kind='gallery') }} style="--cols:{{ b('columns') }}">
+  {% for src in record.gallery_list() %}<div class="frame reveal" data-reveal-delay="{{ loop.index0 * 55 }}"><img src="{{ safe_url(src) }}" alt="{{ record.name }} screenshot {{ loop.index }}" loading="lazy"></div>{% endfor %}
+</div>
+{% endif %}

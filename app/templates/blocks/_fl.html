@@ -1,0 +1,11 @@
+{# Parts shared by the blocks of a free layout. #}
+{% macro photo(b) -%}
+{% if b('photo') %}<div class="block-photo" aria-hidden="true">
+  {%- if is_video(b('photo')) %}<video src="{{ safe_url(b('photo')) }}" autoplay muted loop playsinline></video>
+  {%- elif b('photo').startswith('art:') %}{{ art_value(b('photo')) }}
+  {%- else %}<img src="{{ safe_url(b('photo')) }}" alt="">{% endif -%}
+  <span style="opacity:{{ (b('shade')|float) / 100 }}"></span></div>{% endif %}
+{%- endmacro %}
+{% macro empty(b) -%}
+{% if cms_mode() == 'edit' and not b.kids() %}<button type="button" class="cms-into" data-into="{{ b.id }}">+ Add something</button>{% endif %}
+{%- endmacro %}

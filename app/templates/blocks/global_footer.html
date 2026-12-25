@@ -1,0 +1,13 @@
+<footer class="site-footer bg-{{ b('bg') }}" data-g="footer">
+  <div class="shell">
+    {{ b.el('p', 'statement', 'footer-statement reveal') }}
+    <div class="footer-cols" style="--cols:{{ [b.each('columns')|length, 1]|max }}">
+      {% for c in b.each('columns') %}<div class="footer-col">{{ c.el('h4', 'heading') }}{% for i in c.each('links') %}{{ i.action('link', '', arrow='') }}{% endfor %}</div>{% endfor %}
+    </div>
+    <div class="footer-base">
+      <div class="footer-legal">{{ b.media('logo', 'footer-logo', auto=false) }}{{ b.el('span', 'copyright', 'meta') }}</div>
+      <div class="footer-social">{% for i in b.each('socials') %}{{ i.action('link', 'meta', arrow='') }}{% endfor %}<a class="meta" href="mailto:{{ b('email') }}">{{ b.el('span', 'email') }}</a></div>
+    </div>
+  </div>
+  {% if b('wordmark') %}<div class="wordmark" aria-hidden="true" data-fit>{{ b.el('span', 'wordmark') }}</div>{% endif %}
+</footer>

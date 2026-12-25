@@ -1,0 +1,8 @@
+<div class="rail">
+  <div class="rail-head sticky-head reveal">{{ b.el('span', 'eyebrow', 'eyebrow') }}{{ b.el('h2', 'heading', b('head_size')) }}</div>
+  <div class="faq">
+    {% for i in b.each('items') %}
+    <details class="faq-item"{% if cms_mode() == 'edit' %} open{% endif %}><summary>{{ i.el('span', 'question') }}<i class="fa-solid fa-plus" aria-hidden="true"></i></summary>{{ i.paras('answer') }}</details>
+    {% endfor %}
+  </div>
+</div>

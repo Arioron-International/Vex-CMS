@@ -1,0 +1,6 @@
+<figure class="figure fl-figure">
+  {%- if b.url('href') %}<a href="{{ b.url('href') }}">{% endif -%}
+  {{ b.media('image', alt=b('alt'), auto=false) }}
+  {%- if b.url('href') %}</a>{% endif -%}
+  {{ b.el('figcaption', 'caption', 'meta') }}
+</figure>

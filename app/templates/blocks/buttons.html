@@ -1,0 +1,1 @@
+<div class="btn-row btn-row--{{ b('align') }}">{% for i in b.each('buttons') %}{{ i.action('link', 'btn btn--solid' if loop.first else 'btn btn--quiet') }}{% endfor %}</div>

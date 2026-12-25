@@ -1,0 +1,8 @@
+<div class="rail">
+  <div class="rail-head sticky-head reveal">{{ b.el('span', 'eyebrow', 'eyebrow') }}{{ b.el('h2', 'heading', b('head_size')) }}{{ b.el('p', 'note', 'head-note') }}</div>
+  <div class="steps">
+    {% for i in b.each('items') %}
+    <div class="step reveal"><span class="step-num">{{ '%02d'|format(loop.index) }}</span><div>{{ i.el('h3', 'title') }}{{ i.el('p', 'body') }}</div></div>
+    {% endfor %}
+  </div>
+</div>

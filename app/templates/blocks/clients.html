@@ -1,0 +1,8 @@
+{% if data.clients %}
+<div class="client-showcase">
+  {{ b.el('span', 'eyebrow', 'eyebrow') }}
+  <ul class="client-showcase-list"{{ b.manage('clients') }}>
+    {% for c in data.clients %}<li class="client-showcase-item">{{ b.rec_media(c, 'logo_url', auto=false) if c.logo_url }}{{ b.rec('span', c, 'name') }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}

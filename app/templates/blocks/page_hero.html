@@ -1,0 +1,13 @@
+{% set back = b.action('back', 'meta back-link', arrow='') %}
+{{ back }}
+<div class="page-hero{% if b('image') %} page-hero--media{% endif %}">
+  <div class="page-hero-main">
+    {{ b.el('span', 'eyebrow', 'eyebrow hero-in') }}
+    {{ b.el('h1', 'heading', {'display': 'display', 'title': 'title'}.get(b('size'), 'page-title'), data_lines='') }}
+  </div>
+  <div class="page-hero-side hero-in">
+    {{ b.el('p', 'note', 'page-hero-note') }}{{ b.action('link') }}
+  </div>
+  {% if b('buttons') %}<div class="btn-row page-hero-buttons hero-in">{% for i in b.each('buttons') %}{{ i.action('link', 'btn btn--solid' if loop.first else 'btn btn--quiet') }}{% endfor %}</div>{% endif %}
+</div>
+{% if b('image') %}<div class="page-hero-media reveal">{{ b.media('image', eager=true) }}</div>{% endif %}

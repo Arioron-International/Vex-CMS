@@ -1,0 +1,3 @@
+{% import "blocks/_m.html" as m with context %}
+{% set rows = data.metrics(b('group')) %}
+{% if rows %}{{ m.head(b) }}{{ m.metrics(b, rows) }}{% endif %}

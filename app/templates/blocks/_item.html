@@ -1,0 +1,2 @@
+<div class="fl-item fl-item--{{ block.type|replace('_', '-') }}{% if first %} reveal{% endif %}{% if block.type == 'column' and b.on('sticky') %} is-sticky{% endif %}{% if block.hidden or off %} is-hidden-block{% endif %}" data-{{ 'c' if cms_copy() else 'b' }}="{{ block.id }}"
+  {%- if cms_mode() == 'edit' %} data-label="{{ spec.label }}"{% if spec.kids %} data-kids="{{ 'across' if block.type == 'row' or b('flow') == 'across' else 'down' }}"{% endif %}{% endif %}>{{ body }}</div>
