@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Visitors and your team reach Vex CMS through nginx or Caddy. Vex CMS keeps everything in one SQLite or PostgreSQL database, which can be saved as a single backup file." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><rect width="1200" height="360" rx="24" fill="#17171A"/>
+<rect x="40" y="60" width="210" height="100" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="60" y="94" font-size="18" font-weight="600" fill="#F1F1F4">Visitors</text>
+<text x="60" y="120" font-size="14" fill="#a3a3ab">See the published site</text>
+<rect x="40" y="200" width="210" height="100" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="60" y="234" font-size="18" font-weight="600" fill="#F1F1F4">Your team</text>
+<text x="60" y="260" font-size="14" fill="#a3a3ab">Signs in at /admin</text>
+<path d="M258 110H292V180H318" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M258 250H292V180" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M-8 -5L0 0L-8 5" transform="translate(320 180) rotate(0)" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<rect x="328" y="124" width="210" height="112" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="348" y="158" font-size="18" font-weight="600" fill="#F1F1F4">nginx or Caddy</text>
+<text x="348" y="184" font-size="14" fill="#a3a3ab">Adds https, passes</text>
+<text x="348" y="205" font-size="14" fill="#a3a3ab">requests on</text>
+<path d="M546 180H582" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M-8 -5L0 0L-8 5" transform="translate(584 180) rotate(0)" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<rect x="592" y="80" width="290" height="200" rx="14" fill="#F1F1F4" stroke="#F1F1F4"/>
+<text x="612" y="114" font-size="18" font-weight="600" fill="#131314">Vex CMS</text>
+<text x="612" y="140" font-size="14" fill="#55555c">Pages, built from sections</text>
+<text x="612" y="161" font-size="14" fill="#55555c">Visual editor</text>
+<text x="612" y="182" font-size="14" fill="#55555c">Dashboard and staff roles</text>
+<text x="612" y="203" font-size="14" fill="#55555c">Content types and forms</text>
+<text x="612" y="224" font-size="14" fill="#55555c">Backups</text>
+<path d="M890 180H926" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M-8 -5L0 0L-8 5" transform="translate(928 180) rotate(0)" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<rect x="936" y="60" width="224" height="100" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="956" y="94" font-size="18" font-weight="600" fill="#F1F1F4">Database</text>
+<text x="956" y="120" font-size="14" fill="#a3a3ab">SQLite or PostgreSQL</text>
+<rect x="936" y="200" width="224" height="100" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="956" y="234" font-size="18" font-weight="600" fill="#F1F1F4">Backup file</text>
+<text x="956" y="260" font-size="14" fill="#a3a3ab">The whole site in one zip</text>
+<path d="M1048 160V198" fill="none" stroke="#a3a3ab" stroke-width="1.5" stroke-dasharray="5 5"/>
+</svg>

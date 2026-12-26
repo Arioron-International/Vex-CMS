@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" role="img" aria-label="Edit, then draft, then publish, then history. An old version can be brought back as a draft." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><rect width="1200" height="268" rx="24" fill="#17171A"/>
+<rect x="40" y="56" width="225" height="112" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="60" y="90" font-size="18" font-weight="600" fill="#F1F1F4">Edit</text>
+<text x="60" y="116" font-size="14" fill="#a3a3ab">Click on the page</text>
+<text x="60" y="137" font-size="14" fill="#a3a3ab">and change it</text>
+<path d="M275 112H326" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M-8 -5L0 0L-8 5" transform="translate(328 112) rotate(0)" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<rect x="338" y="56" width="225" height="112" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="358" y="90" font-size="18" font-weight="600" fill="#F1F1F4">Draft</text>
+<text x="358" y="116" font-size="14" fill="#a3a3ab">Saved as you go,</text>
+<text x="358" y="137" font-size="14" fill="#a3a3ab">seen only by editors</text>
+<path d="M573 112H624" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M-8 -5L0 0L-8 5" transform="translate(626 112) rotate(0)" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<rect x="636" y="56" width="225" height="112" rx="14" fill="#F1F1F4" stroke="#F1F1F4"/>
+<text x="656" y="90" font-size="18" font-weight="600" fill="#131314">Publish</text>
+<text x="656" y="116" font-size="14" fill="#55555c">Live for every</text>
+<text x="656" y="137" font-size="14" fill="#55555c">visitor at once</text>
+<path d="M871 112H922" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M-8 -5L0 0L-8 5" transform="translate(924 112) rotate(0)" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<rect x="934" y="56" width="225" height="112" rx="14" fill="#232327" stroke="#45454d"/>
+<text x="954" y="90" font-size="18" font-weight="600" fill="#F1F1F4">History</text>
+<text x="954" y="116" font-size="14" fill="#a3a3ab">Every published</text>
+<text x="954" y="137" font-size="14" fill="#a3a3ab">version is kept</text>
+<path d="M1046 176V214H450V178" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<path d="M-8 -5L0 0L-8 5" transform="translate(450 176) rotate(-90)" fill="none" stroke="#a3a3ab" stroke-width="1.5"/>
+<text x="748" y="238" font-size="14" fill="#a3a3ab" text-anchor="middle">Bring an old version back as a draft</text>
+</svg>
