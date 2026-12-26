@@ -89,8 +89,8 @@ or dark setting.
 You need Python 3.12, or Docker.
 
 ```bash
-git clone https://github.com/Arioron-International/vex-cms.git
-cd vex-cms
+git clone https://github.com/Arioron-International/Vex-CMS.git
+cd Vex-CMS
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python manage.py run
